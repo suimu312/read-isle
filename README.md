@@ -2,6 +2,33 @@
 
 个人阅读记录 PWA：书架、TXT / 文字批量导入、主角管理、阅读日历、年度报告、评价排行与 Supabase 云同步，可安装到手机离线使用。
 
+## v37 更新说明（评级改名 + SQL 排行榜 + AI 智能识别 + MCP）
+
+**评级改名**
+1. 个人评价等级由「夯、顶级、人上人、NPC、拉」改为「top0、顶级、还行吧、NPC、拉」。已保存的书和旧笔记里的「夯」「人上人」会自动对应到新名称，不需要手动修改。
+2. 新增 SQL 排行榜视图（`supabase-ranking.sql`）：在 Supabase 的 SQL Editor 中运行一次后，登录状态下排行榜的名次改由数据库视图计算（按评价等级分区排名），排行榜页会显示「已连接数据库视图」。没有运行该脚本时自动使用本机排序，功能不受影响。
+
+**AI 智能识别（可选）**
+3. 批量导入窗口新增「AI 智能识别」按钮：把朋友圈或笔记文字粘贴进去，由 AI 识别出书名、作者、主角、题材、字数、评价等级和日期，结果先进入预览表，核对并勾选后才会导入。
+4. AI 的调用通过 Supabase Edge Function（`supabase/functions/ai-import/index.ts`）在服务端完成，密钥只保存在 Supabase 的 Secret 里，浏览器拿不到。该功能需要先登录云同步账号。
+
+启用步骤（二选一）：
+- 使用 Supabase 命令行工具：
+  ```bash
+  npx supabase login
+  npx supabase functions deploy ai-import --project-ref 你的项目ID
+  npx supabase secrets set DASHSCOPE_API_KEY=你的通义千问Key --project-ref 你的项目ID
+  ```
+- 或在 Supabase 控制台操作：新建一个名为 `ai-import` 的 Edge Function 并粘贴代码；再在 Edge Functions 的 Secrets 设置里添加 `DASHSCOPE_API_KEY`（控制台界面措辞可能随版本变化）。
+
+默认使用的模型是 `qwen-flash`，可以用环境变量 `DASHSCOPE_MODEL` 更换。没有启用该功能时，原有的「解析并预览」规则解析不受影响。
+
+**MCP Server（可选）**
+5. 新增 `mcp-server/`：把书架变成标准的 MCP 工具，支持 MCP 的 AI 助手可以直接查询你读过的书、排行榜和阅读统计。安装与配置方法见 `mcp-server/README.md`。
+
+**其他**
+6. Service Worker 缓存版本升级到 v36，已安装到手机桌面的版本会在联网打开后更新。
+
 ## v36 更新说明（体验升级 + 数据安全）
 
 本版在保留原有纸质书卷质感的前提下做增量升级，不改动 Supabase 表结构与字段。
