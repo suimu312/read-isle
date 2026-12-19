@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>阅屿 · Read Isle v37</title>
+<title>阅屿 · Read Isle v38</title>
 <meta name="theme-color" content="#788b72">
 <meta name="description" content="阅屿 Read Isle：个人阅读书架、阅读日历与笔记。支持安装到手机，并在访问过后离线查看本机书架。">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -160,6 +160,16 @@ html[data-mode="dark"] .memory-card-preview{color:#3d493e}
 .cal-day.heat-2{background:color-mix(in srgb,var(--green) 16%,var(--paper))!important}
 .cal-day.heat-3{background:color-mix(in srgb,var(--green) 30%,var(--paper))!important}
 .cal-day.heat-4{background:color-mix(in srgb,var(--green) 46%,var(--paper))!important}
+/* v38: clicked day keeps a clear highlighted background, even on heat cells */
+.cal-day{cursor:pointer}
+.cal-day:hover{border-color:var(--brown)}
+.cal-day.selected{background:color-mix(in srgb,var(--brown) 26%,var(--paper))!important;box-shadow:inset 0 0 0 2px var(--brown),0 2px 8px #00000014!important;border-color:transparent!important}
+.cal-day.selected .cal-num{color:var(--brown);font-weight:700}
+html[data-mode="dark"] .cal-day.selected{background:#3a4a3c!important;box-shadow:inset 0 0 0 2px var(--brown)!important}
+.day-book{display:inline-flex;align-items:stretch;gap:3px}
+.selected-day-panel .day-edit{padding:6px 8px;background:transparent;border:1px solid var(--line);color:var(--muted)}
+.day-action-row{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.selected-day-panel .day-add{background:color-mix(in srgb,var(--green) 26%,var(--paper));color:var(--ink);font-weight:600}
 .heat-legend{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
 .heat-legend i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
 .timeline-view{display:grid;gap:0;border-left:2px solid var(--green2);margin:6px 0 0 8px;padding-left:20px}
@@ -203,7 +213,7 @@ html[data-mode="dark"] .memory-card-preview{color:#3d493e}
     <div class="calendar-nav"><button class="cal-nav-btn" id="calPrev" aria-label="上个月">‹</button><button class="cal-nav-btn" id="calToday">今天</button><button class="cal-nav-btn" id="calNext" aria-label="下个月">›</button></div>
   </div>
   <div class="calendar-grid" id="calendarGrid"></div>
-  <div class="calendar-foot">每本书使用专属颜色；底色越深表示当天在读的书越多。点击标记可查看详情。</div><div class="heat-legend" id="heatLegend" style="margin-top:8px"><span>阅读密度</span><i></i><i class="heat-2"></i><i class="heat-3"></i><i class="heat-4"></i><span>多</span></div><div id="selectedDayPanel" class="selected-day-panel"></div>
+  <div class="calendar-foot">每本书使用专属颜色；底色越深表示当天在读的书越多。点击日期可高亮当天并在下方添加或修改书籍；点击书名条查看详情。</div><div class="heat-legend" id="heatLegend" style="margin-top:8px"><span>阅读密度</span><i></i><i class="heat-2"></i><i class="heat-3"></i><i class="heat-4"></i><span>多</span></div><div id="selectedDayPanel" class="selected-day-panel"></div>
 </section>
 
 <nav class="tabs"><button class="tab active" data-tab="shelf">我的书架</button><button class="tab" data-tab="waiting">待看书架</button><button class="tab" data-tab="archive">阅读归档</button><button class="tab" data-tab="stats">阅读统计</button><button class="tab" data-tab="ranking">喜欢排行</button></nav>
@@ -238,7 +248,7 @@ html[data-mode="dark"] .memory-card-preview{color:#3d493e}
   <div class="panel achievements-panel"><div class="achievement-heading"><div><h3>阅读成就</h3><p class="muted">把读过的书，变成值得收藏的小小里程碑。</p></div><span class="achievement-count" id="achievementCount">0 / 0 已解锁</span></div><div id="readingAchievements" class="achievement-grid"></div><p class="achievement-footnote">成就根据当前统计范围内已有的完结日期与字数计算；不统计未记录的阅读天数，也不会推断连续阅读。</p></div>
   <div id="annualReport" class="annual-report"></div>
 </section>
-<div class="footer">阅屿 · Read Isle v37　—　故事有岸，阅读无边</div>
+<div class="footer">阅屿 · Read Isle v38　—　故事有岸，阅读无边</div>
 </div>
 
 <div class="modal-backdrop" id="bookModal"><div class="modal"><div class="modal-head"><h2 id="modalTitle">新增书籍</h2><button class="close" data-close="bookModal">×</button></div>
@@ -509,6 +519,7 @@ function exportAnnualReport(){
 }
 
 function selectCalendarDay(iso){selectedCalendarDate=iso;renderCalendar()}
+function addBookOnDay(kind,iso){openBookModal(null,kind==='finish'?{startDate:iso,finishDate:iso,status:'已完结'}:{startDate:iso,status:'阅读中'})}
 function renderCalendar(){
  const y=calendarDate.getFullYear(),m=calendarDate.getMonth(),today=new Date(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();
  $('calendarMonthLabel').textContent=`${y} 年 ${m+1} 月`;
@@ -532,7 +543,7 @@ function renderCalendar(){
  }
  $('calendarGrid').innerHTML=cells;$('calendarEventCount').textContent=entries?`${entries} 条阅读记录`:'展示每本书从开始阅读到完结的整个期间；同一本书保持同一种颜色';
  const chosen=books.filter(b=>b.startDate&&b.startDate<=selectedCalendarDate&&(b.finishDate?selectedCalendarDate<=b.finishDate:(b.status==='阅读中'||b.status==='想读'?selectedCalendarDate<=today.toISOString().slice(0,10):false))).map(b=>({b,k:b.finishDate&&selectedCalendarDate===b.finishDate?'完结日':selectedCalendarDate===b.startDate?'开始阅读':'阅读中'}));
- $('selectedDayPanel').innerHTML=`<strong>${selectedCalendarDate.replaceAll('-','.')} · ${chosen.length?'阅读记录':'暂无书籍记录'}</strong>`+(chosen.length?chosen.map(e=>`<button onclick="showDetail('${e.b.id}')">${esc(e.b.shortName?.trim()||e.b.title)} · ${e.k}</button>`).join(''):'<span>可在书籍详情中填写开始日期或完结日期。</span>');
+ $('selectedDayPanel').innerHTML=`<strong>${selectedCalendarDate.replaceAll('-','.')} · ${chosen.length?chosen.length+' 本阅读记录':'暂无书籍记录'}</strong>`+(chosen.length?chosen.map(e=>`<span class="day-book"><button onclick="showDetail('${e.b.id}')">${esc(e.b.shortName?.trim()||e.b.title)} · ${e.k}</button><button class="day-edit" onclick="editBook('${e.b.id}')" title="修改这本书">改</button></span>`).join(''):'<span>这一天还没有记录，可以直接添加。</span>')+`<div class="day-action-row"><button class="day-add" onclick="addBookOnDay('start','${selectedCalendarDate}')">＋ 这天开始读</button><button class="day-add" onclick="addBookOnDay('finish','${selectedCalendarDate}')">✓ 这天读完</button></div>`;
 }
 function render(){renderHero();renderCalendar();if(['shelf','waiting'].includes(activeTab))renderShelf();if(activeTab==='archive'){initFilters();renderArchive()}if(activeTab==='stats'){initFilters();renderStats()}if(activeTab==='ranking')renderRanking();hydrateCovers()}
 function setTab(tab){activeTab=tab;if(tab==='waiting'){activeMonth='all';$('statusFilter').value='all'}document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('shelfView').classList.toggle('hide',!['shelf','waiting'].includes(tab));$('waitingModes').classList.toggle('hide',tab!=='waiting');$('shelfLayout').classList.toggle('hide',tab==='waiting');$('bookGrid').classList.toggle('hide',tab==='waiting'&&false);$('archiveView').classList.toggle('hide',tab!=='archive');$('statsView').classList.toggle('hide',tab!=='stats');$('rankingView').classList.toggle('hide',tab!=='ranking');if(tab==='waiting'){$('shelfLayout').classList.remove('hide');$('bookGrid').classList.remove('hide')}render()}
@@ -561,7 +572,7 @@ function updateSqlRankingStatus(){const el=$('sqlRankingStatus');if(!el)return;c
 function persistTierOrder(tier,ids){if(cloudUser&&supabaseClient&&sqlRankingState==='ready')sqlRankingState='pending';ids.forEach((id,i)=>{const b=books.find(x=>String(x.id)===String(id));if(b&&b.ratingGroup===tier)b.rankOrder=i+1});if(save()){renderRanking();setCloudStatus(cloudUser?'排行榜顺序已保存，正在同步':'排行榜顺序已保存在本机','每个评级的排序分别保存；登录云同步后也会随书籍数据同步。')}}
 function bindRankingDrag(){let dragged=null;document.querySelectorAll('.rank-card').forEach(card=>{card.addEventListener('dragstart',e=>{dragged=card;card.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',card.dataset.rankId)});card.addEventListener('dragend',()=>{card.classList.remove('dragging');document.querySelectorAll('.rank-card').forEach(c=>c.classList.remove('drag-over'));dragged=null});card.addEventListener('dragover',e=>{if(!dragged||dragged.dataset.rankTier!==card.dataset.rankTier)return;e.preventDefault();card.classList.add('drag-over');e.dataTransfer.dropEffect='move'});card.addEventListener('dragleave',()=>card.classList.remove('drag-over'));card.addEventListener('drop',e=>{e.preventDefault();card.classList.remove('drag-over');if(!dragged||dragged===card||dragged.dataset.rankTier!==card.dataset.rankTier)return;const list=card.parentElement;const rect=card.getBoundingClientRect();list.insertBefore(dragged,e.clientY<rect.top+rect.height/2?card:card.nextSibling);const ids=[...list.querySelectorAll('.rank-card')].map(c=>c.dataset.rankId);persistTierOrder(card.dataset.rankTier,ids)})});document.querySelectorAll('.ranking-list').forEach(list=>{list.addEventListener('dragover',e=>{if(!dragged||dragged.dataset.rankTier!==list.dataset.rankList)return;e.preventDefault()});list.addEventListener('drop',e=>{if(!dragged||dragged.dataset.rankTier!==list.dataset.rankList)return;e.preventDefault();if(e.target.closest('.rank-card'))return;list.appendChild(dragged);persistTierOrder(list.dataset.rankList,[...list.querySelectorAll('.rank-card')].map(c=>c.dataset.rankId))})})}
 function updateNotesCount(){const el=$('notes');if(el&&$('notesCount'))$('notesCount').textContent=String((el.value||'').length)}
-function openBookModal(b){$('bookForm').reset();$('deleteFromBook').classList.toggle('hide',!b);uploadedCover=null;uploadedCoverRef=b?.coverRef||null;$('coverFile').value='';$('bookId').value=b?.id||'';$('modalTitle').textContent=b?'编辑书籍':'新增书籍';$('title').value=b?.title||'';$('shortName').value=b?.shortName||'';$('author').value=b?.author||'';$('protagonists').value=(Array.isArray(b?.protagonists)?b.protagonists:typeof b?.protagonists==='string'?b.protagonists.split(/[，,、/；;]+/):[]).join('、');$('type').value=b?.type||'';$('words').value=b?.words||'';$('chapterCount').value=b?.chapterCount||'';$('ratingGroup').value=normalizeTier(b?.ratingGroup||'');$('relationshipTags').value=b?.relationshipTags||'';$('status').value=b?.status||'已完结';$('coverColor').value=b?.coverColor||'green';$('startDate').value=b?.startDate||'';$('finishDate').value=b?.finishDate||'';$('notes').value=b?.notes||'';$('quote').value=b?.quote||'';uploadedCover=b?.cover||null;$('bookModal').classList.add('open')}
+function openBookModal(b,preset){$('bookForm').reset();$('deleteFromBook').classList.toggle('hide',!b);uploadedCover=null;uploadedCoverRef=b?.coverRef||null;$('coverFile').value='';$('bookId').value=b?.id||'';$('modalTitle').textContent=b?'编辑书籍':'新增书籍';$('title').value=b?.title||'';$('shortName').value=b?.shortName||'';$('author').value=b?.author||'';$('protagonists').value=(Array.isArray(b?.protagonists)?b.protagonists:typeof b?.protagonists==='string'?b.protagonists.split(/[，,、/；;]+/):[]).join('、');$('type').value=b?.type||'';$('words').value=b?.words||'';$('chapterCount').value=b?.chapterCount||'';$('ratingGroup').value=normalizeTier(b?.ratingGroup||'');$('relationshipTags').value=b?.relationshipTags||'';$('status').value=b?.status||'已完结';$('coverColor').value=b?.coverColor||'green';$('startDate').value=b?.startDate||'';$('finishDate').value=b?.finishDate||'';$('notes').value=b?.notes||'';$('quote').value=b?.quote||'';uploadedCover=b?.cover||null;if(preset){if(preset.startDate)$('startDate').value=preset.startDate;if(preset.finishDate)$('finishDate').value=preset.finishDate;if(preset.status)$('status').value=preset.status}$('bookModal').classList.add('open')}
 function editBook(id){let b=books.find(x=>x.id===id);if(b)openBookModal(b)}
 function showDetail(id){let b=books.find(x=>x.id===id);if(!b)return;detailId=id;$('detailContent').innerHTML=`<div class="detail-cover" style="background:${palette[b.coverColor]||palette.green}">${b.coverRef?`<img data-cover-ref="${esc(b.coverRef)}" alt="封面" src="${coverCache.get(b.coverRef)||''}">`:b.cover?`<img src="${b.cover}" alt="封面">`:`<div>${esc(b.title)}<div style="font-size:12px;margin-top:10px;opacity:.8">${esc(b.author||'')}</div></div>`}</div><h3 style="margin:0 0 8px">${esc(b.title)}</h3><div class="muted">${esc(b.author||'作者未填写')} · ${esc(b.type||'未分类')} · ${esc(b.status)}</div>${(Array.isArray(b.protagonists)?b.protagonists:[]).length?`<div class="detail-note" style="margin-top:10px"><strong>主角：</strong>${esc(b.protagonists.join('、'))}</div>`:''}${b.relationshipTags?`<div class="detail-note"><strong>关系设定 / 标签：</strong>${esc(b.relationshipTags)}</div>`:''}${b.quote&&b.quote.trim()?`<div class="detail-note"><strong>一句话摘录 / 关键句</strong><div style="margin-top:6px;font-family:Georgia,'Songti SC',serif">${esc(b.quote.trim())}</div></div>`:''}<div class="type-list" style="margin-top:14px"><div class="type-item">收录字数<b>${fmt(b.words)} 字</b></div><div class="type-item">章节数<b>${b.chapterCount?fmt(b.chapterCount)+' 章':'未记录'}</b></div>${b.ratingGroup?`<div class="type-item">个人评价<b>${esc(b.ratingGroup)}</b></div>`:''}<div class="type-item">开始阅读<b>${dateText(b.startDate)}</b></div><div class="type-item">完结日期<b>${dateText(b.finishDate)}</b></div><div class="type-item">阅读耗时<b>${duration(b)!==null?duration(b)+' 天':'日期不完整'}</b></div></div><div class="detail-note">${esc(b.notes||'还没有写下阅读笔记。')}</div>`;$('detailModal').classList.add('open')}
 function removeBook(id){let b=books.find(x=>x.id===id);if(!b||!confirm(`确定删除《${b.title}》吗？此操作无法撤销。`))return;if(b.coverRef){CoverDB.del(b.coverRef);coverCache.delete(b.coverRef)}books=books.filter(x=>x.id!==id);save();$('detailModal').classList.remove('open')}
@@ -685,6 +696,10 @@ async function aiImport(){
  }catch(e){alert('AI 智能识别失败：'+(e.message||e)+'\n如果尚未部署 ai-import 函数，请先按项目 README 的「AI 智能识别」一节操作。')}
  finally{btn.disabled=false;btn.textContent=label}
 }
+// AI 智能识别暂未启用：函数代码保留在 supabase/functions/ai-import，未部署、未配置 key。
+// 以后想用：部署函数并设好 DASHSCOPE_API_KEY 后，把下面改成 true 再发布。
+const AI_IMPORT_ENABLED=false;
+$('batchAiBtn').hidden=!AI_IMPORT_ENABLED;$('batchAiBtn').style.display=AI_IMPORT_ENABLED?'':'none';
 $('batchAiBtn').onclick=aiImport;
 $('batchCommitBtn').onclick=()=>{const selected=[...document.querySelectorAll('[data-batch-index]:checked')].map(el=>batchCandidates[Number(el.dataset.batchIndex)]).filter(c=>c&&!c.existingId);if(!selected.length){alert('请至少选择一本新书。');return}if(!confirm(`即将向当前个人书架新增 ${selected.length} 本书。已存在的同名作品不会覆盖，只有点击确认后才保存。是否继续？`))return;const before=books;const now=new Date().toISOString();const added=selected.map((c,i)=>({id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+i,title:c.title.slice(0,120),shortName:'',calendarColor:'',author:c.author||'',protagonists:c.protagonists?c.protagonists.split(/[×xX、，,／/]+/).map(x=>x.trim()).filter(Boolean):[],type:c.type||'',words:Number(c.words)||0,chapterCount:Number(c.chapterCount)||0,ratingGroup:c.ratingGroup||'',relationshipTags:c.relationshipTags||'',status:'已完结',coverColor:'green',startDate:c.startDate||'',finishDate:c.finishDate||'',notes:c.notes||'',cover:null,createdAt:now,updatedAt:now,finishTime:c.finishTime||'',dateSource:c.dateSource||'',source:'批量文字导入'}));books=[...added,...books];if(!save()){books=before;return}activeMonth='all';$('search').value='';$('statusFilter').value='all';$('typeFilter').value='all';$('yearFilter').value='all';setTab('shelf');render();$('batchImportModal').classList.remove('open');alert(`已导入 ${added.length} 本到当前个人书架。数据只会随当前登录账号同步，不会向其他用户分发。`)};
 
