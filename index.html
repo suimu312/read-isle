@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>阅屿 · Read Isle v44</title>
+<title>阅屿 · Read Isle v45</title>
 <meta name="theme-color" content="#788b72">
 <meta name="description" content="阅屿 Read Isle：个人阅读书架、阅读日历与笔记。支持安装到手机，并在访问过后离线查看本机书架。">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -439,6 +439,51 @@ html[data-style="glass"] .selected-day-panel{background:var(--glass-card);border
 .quote-chip{padding:7px 11px;border:1px solid var(--line);border-radius:20px;background:var(--paper);font-size:12px;color:var(--muted)}
 .quote-chip.active{background:var(--green);color:#fff;border-color:var(--green)}
 @media(max-width:640px){#archiveView .content-head h3,#rankingView .content-head h3,#statsView .content-head h3,#quotesView .content-head h3{font-size:19px}.rank-card{grid-template-columns:30px 56px minmax(0,1fr) 18px;gap:8px;padding:9px 2px}.rank-cover{width:56px;height:72px}.detail-hero-cover{width:76px;height:102px;flex-basis:76px}.detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}#quotesView .quote-stage{padding:24px 20px}.quote-stage-text{font-size:18px}}
+/* ===== Studio 设计系统风格：浅灰白画布 / 规整网格 / 细腻分层阴影 / 克制配色 ===== */
+html[data-style="studio"]{--ink:#23262b;--muted:#8b9099;--line:#e6e8ec;--shadow:0 1px 2px #23262b0a,0 2px 6px #23262b08,0 12px 32px #23262b0d;font-family:var(--ds-ui)}
+html[data-style="studio"][data-mode="dark"]{--ink:#e9eaed;--muted:#9aa0aa;--line:#2c2f35;--shadow:0 1px 2px #00000030,0 8px 24px #00000026}
+html[data-style="studio"] body{background:var(--bg);color:var(--ink)}
+html[data-style="studio"] .art-bg{display:none}
+/* 顶栏 */
+html[data-style="studio"] .logo{background:var(--ink);color:#fff;border-radius:10px;box-shadow:none}
+html[data-style="studio"] .brand h1{font-family:var(--ds-ui);font-weight:650;letter-spacing:0}
+html[data-style="studio"] .sub{letter-spacing:.14em;font-size:10px}
+html[data-style="studio"] .top-actions .btn,html[data-style="studio"] .ds-icon,html[data-style="studio"] .sync-badge{border-radius:9px;box-shadow:none}
+html[data-style="studio"] .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:none}
+html[data-style="studio"] .btn.primary:hover{filter:brightness(1.15)}
+/* 统一卡片：白底、1px 细线、分层软阴影、克制圆角 */
+html[data-style="studio"] :is(.hero,.book,.side,.calendar-panel,.panel,.stat-card,.modal,.empty,.selected-day-panel,.comparison-cell,.type-item,.detail-note,.import-help,.book-quote,.timeline-card,.quote-stage,.ranking-tier,.ranking-intro,.quote-chip){background:var(--custom-paper)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;backdrop-filter:none!important;color:var(--ink)}
+html[data-style="studio"] :is(.hero,.book,.side,.calendar-panel,.panel,.stat-card,.modal,.quote-stage,.ranking-tier){border-radius:14px}
+html[data-style="studio"] .hero h2{font-family:var(--ds-ui);font-size:26px;font-weight:650;letter-spacing:-.01em}
+html[data-style="studio"] .hero .eyebrow,html[data-style="studio"] .content-head .eyebrow,html[data-style="studio"] .calendar-head .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);letter-spacing:.14em}
+html[data-style="studio"] .hero-stat strong{font-family:var(--ds-ui);font-weight:650}
+html[data-style="studio"] .hero-stat small{font-size:10px}
+/* 规整网格：等宽卡片，不用便当非对称 */
+html[data-style="studio"] .books{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));grid-auto-flow:row;gap:16px}
+html[data-style="studio"] .book,html[data-style="studio"] .book:nth-child(8n+1),html[data-style="studio"] .book:nth-child(8n+2),html[data-style="studio"] .book:nth-child(8n+4),html[data-style="studio"] .book:nth-child(8n+6){grid-column:span 1;grid-row:span 1;border-radius:14px}
+html[data-style="studio"] .book .cover,html[data-style="studio"] .book:nth-child(8n+1) .cover{height:150px;border-radius:13px 13px 0 0}
+html[data-style="studio"] .book:hover{transform:translateY(-2px);box-shadow:0 2px 6px #23262b12,0 16px 36px #23262b16!important}
+html[data-style="studio"] .side{border-radius:14px}
+html[data-style="studio"] .stats-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+html[data-style="studio"] .stat-card,html[data-style="studio"] .stat-card:nth-child(1),html[data-style="studio"] .stat-card:nth-child(2){grid-column:span 1;border-radius:14px}
+html[data-style="studio"] .stat-card strong{font-family:var(--ds-ui);font-weight:650;color:var(--ink)}
+/* 日历：细线网格，选中用强调色 */
+html[data-style="studio"] .cal-day{border-radius:9px;border-color:var(--line)}
+html[data-style="studio"] .cal-day.selected{background:color-mix(in srgb,var(--ink) 8%,var(--custom-paper))!important;box-shadow:inset 0 0 0 2px var(--ink)!important}
+html[data-style="studio"] .cal-num{font-family:var(--ds-ui);color:var(--muted)}
+html[data-style="studio"] .calendar-heading strong{font-family:var(--ds-ui)}
+/* 标签、按钮、输入：克制扁平 */
+html[data-style="studio"] .tabs{border-bottom-color:var(--line)}
+html[data-style="studio"] .tab.active{font-weight:650}
+html[data-style="studio"] :is(.btn,.cal-nav-btn,.month,.tiny,.view-switch button,.shelf-mode .btn,.quote-chip,.field,input,select,textarea){border-radius:9px!important;box-shadow:none!important}
+html[data-style="studio"] .chip.tier-t0{color:var(--brown);background:color-mix(in srgb,var(--brown) 12%,var(--custom-paper))}
+html[data-style="studio"] .quote-chip.active{background:var(--ink);color:var(--custom-paper);border-color:var(--ink)}
+html[data-style="studio"] .quote-stage-mark{color:var(--ink)}
+html[data-style="studio"] .type-item b,.quote-stage-text{font-family:var(--ds-ui)}
+html[data-style="studio"] .fab-main{box-shadow:var(--shadow)}
+/* 主色仍可用主题色做点缀，但整体保持中性 */
+html[data-style="studio"] .eyebrow{color:var(--muted)!important;font-weight:500}
+html[data-style="studio"] .bar-fill{background:var(--ink)}
 @media(prefers-reduced-motion:reduce){.ds-more.open{animation:none}.btn,.ds-icon{transition:none}}
 </style>
 </head>
@@ -509,7 +554,7 @@ html[data-style="glass"] .selected-day-panel{background:var(--glass-card);border
   <div id="annualReport" class="annual-report"></div>
 </section>
 <div class="fab" id="fab"><div class="fab-menu"><button class="fab-item" id="fabAdd" type="button">＋ 添加书籍</button><button class="fab-item" id="fabCal" type="button">▦ 阅读日历</button><button class="fab-item" id="fabTop" type="button">↑ 回到顶部</button></div><button class="fab-main" id="fabToggle" type="button" aria-label="快捷操作" aria-expanded="false">＋</button></div>
-<div class="footer">阅屿 · Read Isle v44　—　故事有岸，阅读无边</div>
+<div class="footer">阅屿 · Read Isle v45　—　故事有岸，阅读无边</div>
 </div>
 
 <div class="modal-backdrop" id="bookModal"><div class="modal"><div class="modal-head"><h2 id="modalTitle">新增书籍</h2><button class="close" data-close="bookModal">×</button></div>
@@ -561,7 +606,7 @@ html[data-style="glass"] .selected-day-panel{background:var(--glass-card);border
 </div></div>
 <div class="modal-backdrop" id="appearanceModal"><div class="modal"><div class="modal-head"><h2>外观设置</h2><button class="close" data-close="appearanceModal">×</button></div>
 <div class="form-grid">
-<div class="form-row full"><label for="styleSelect">视觉风格</label><select id="styleSelect"><option value="paper">纸质书卷（原版）</option><option value="glass">艺术玻璃 · 便当网格</option></select><small class="muted">艺术玻璃使用半透明卡片、非对称便当网格、新拟物按钮和悬浮操作按钮；原有数据与纸质风格完全保留。</small></div>
+<div class="form-row full"><label for="styleSelect">视觉风格</label><select id="styleSelect"><option value="paper">纸质书卷（原版）</option><option value="glass">艺术玻璃 · 便当网格</option><option value="studio">设计系统 · Studio</option></select><small class="muted">设计系统风格 = 浅灰白画布、规整等宽网格、细腻分层阴影与黑白灰克制配色；艺术玻璃 = 半透明卡片、便当网格与新拟物按钮。三者只改视觉层，数据与云同步完全共用。</small></div>
 <div class="form-row"><label for="gradientA">渐变色 A</label><input id="gradientA" type="color" value="#c8b8e8"></div>
 <div class="form-row"><label for="gradientB">渐变色 B</label><input id="gradientB" type="color" value="#a8d8c8"></div>
 <div class="form-row full"><label for="modeSelect">显示模式</label><select id="modeSelect"><option value="light">浅色（纸质书卷）</option><option value="dark">深色（夜间护眼）</option><option value="auto">跟随系统</option></select><small class="muted">深色模式会保留墨绿质感，同时把纸卡与文字反相。也可用右上角「夜间」按钮快速切换。</small></div>
@@ -1028,9 +1073,9 @@ function updateMeshVars(theme){
  root.style.setProperty('--mesh-b',appearance.g2||hexMix(theme,'#a8d8c8',.35));
 }
 function applyAppearance(){
- const dark=effectiveMode()==='dark',glass=appearance.style==='glass';
+ const dark=effectiveMode()==='dark',glass=appearance.style==='glass',studio=appearance.style==='studio';
  document.documentElement.setAttribute('data-mode',dark?'dark':'light');
- document.documentElement.setAttribute('data-style',glass?'glass':'paper');
+ document.documentElement.setAttribute('data-style',glass?'glass':studio?'studio':'paper');
  const theme=appearance.theme||'#788b72',paper=appearance.paper||'#fffdf8';
  document.documentElement.style.setProperty('--green',theme);
  updateMeshVars(theme);
@@ -1046,6 +1091,20 @@ function applyAppearance(){
   document.documentElement.style.setProperty('--panel-alpha','1');
   document.documentElement.style.setProperty('--panel-opacity-percent','100%');
   document.documentElement.style.setProperty('--wallpaper-image',appearance.wallpaper?`url("${appearance.wallpaper}")`:'none');
+  document.documentElement.style.setProperty('--wallpaper-wash','0');
+ }else if(studio){
+  // Studio：浅灰白画布、克制黑白灰 + 一个强调色，无渐变无壁纸
+  document.documentElement.style.setProperty('--green2',dark?'rgba(255,255,255,.05)':'#f1f2f4');
+  document.documentElement.style.setProperty('--custom-paper',dark?'#1c1e22':'#ffffff');
+  document.documentElement.style.setProperty('--bg',dark?'#131418':'#f5f6f8');
+  document.documentElement.style.setProperty('--line',dark?'#2c2f35':'#e6e8ec');
+  document.documentElement.style.setProperty('--ink',dark?'#e9eaed':'#23262b');
+  document.documentElement.style.setProperty('--muted',dark?'#9aa0aa':'#8b9099');
+  document.documentElement.style.setProperty('--brown',dark?'#c9ccd2':'#5b6472');
+  document.documentElement.style.setProperty('--shadow',dark?'0 1px 2px #00000030,0 8px 24px #00000026':'0 1px 2px #23262b0a,0 2px 6px #23262b08,0 12px 32px #23262b0d');
+  document.documentElement.style.setProperty('--panel-alpha','1');
+  document.documentElement.style.setProperty('--panel-opacity-percent','100%');
+  document.documentElement.style.setProperty('--wallpaper-image','none');
   document.documentElement.style.setProperty('--wallpaper-wash','0');
  }else{
   document.documentElement.style.setProperty('--green2',hexMix(theme,dark?'#1d241f':'#ffffff',dark?.72:.84));
