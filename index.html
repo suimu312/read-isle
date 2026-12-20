@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>阅屿 · Read Isle v38</title>
+<title>阅屿 · Read Isle v41</title>
 <meta name="theme-color" content="#788b72">
 <meta name="description" content="阅屿 Read Isle：个人阅读书架、阅读日历与笔记。支持安装到手机，并在访问过后离线查看本机书架。">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -169,6 +169,8 @@ html[data-mode="dark"] .cal-day.selected{background:#3a4a3c!important;box-shadow
 .day-book{display:inline-flex;align-items:stretch;gap:3px}
 .selected-day-panel .day-edit{padding:6px 8px;background:transparent;border:1px solid var(--line);color:var(--muted)}
 .day-action-row{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.finish-list{display:grid;gap:8px;max-height:52vh;overflow:auto}.finish-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--paper) 70%,transparent)}.finish-row button{flex:1;text-align:left;padding:6px 8px;border-radius:8px;background:var(--green2);color:var(--ink);font-size:13px}.finish-row small{color:var(--muted);white-space:nowrap;font-size:11px}
+.author-list{display:grid;gap:5px;margin-top:6px}.author-list[hidden]{display:none!important}.author-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.author-open{flex:1;min-width:0;text-align:left;padding:7px 8px;border-radius:8px;background:var(--green2);color:var(--ink);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.author-open.active{background:var(--green);color:#fff}.author-open small{opacity:.7;margin-left:4px}.author-edit,.author-add,.author-new{width:28px;height:28px;border-radius:8px;background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:12px}.side-toggle{background:transparent;color:var(--muted);font-size:12px;letter-spacing:1px;padding:0}.author-clear{font-size:11px;padding:7px 10px}
 .selected-day-panel .day-add{background:color-mix(in srgb,var(--green) 26%,var(--paper));color:var(--ink);font-weight:600}
 .heat-legend{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
 .heat-legend i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
@@ -190,9 +192,67 @@ html[data-mode="dark"] .cal-day.selected{background:#3a4a3c!important;box-shadow
 .tab-pane{animation:paneIn .2s ease}
 @keyframes paneIn{from{opacity:.4}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.book,.tab-pane{animation:none}}
+
+/* ===== v39 · 艺术玻璃：便当网格 / 玻璃拟态 / 新拟物按钮 / 网格渐变 ===== */
+:root{--wallpaper-blur:0px;--mesh-a:#c8b8e8;--mesh-b:#a8d8c8;--mesh-c:#b9c8e0;--glass-card:rgba(255,255,255,.56);--glass-line:rgba(255,255,255,.52)}
+html[data-style="glass"]{--ink:#2f2b42;--muted:#77728d;--shadow:0 18px 50px rgba(34,29,74,.16)}
+html[data-style="glass"][data-mode="dark"]{--ink:#edf1f6;--muted:#aab3c4;--shadow:0 20px 55px rgba(0,0,0,.36)}
+.art-bg{position:fixed;inset:-5%;z-index:-2;display:none;pointer-events:none;background-image:var(--wallpaper-image,none);background-size:cover;background-position:center;filter:blur(var(--wallpaper-blur));transform:scale(1.05)}
+html[data-style="glass"] .art-bg{display:block}
+html[data-style="glass"] body{background-color:var(--bg)!important;background-image:linear-gradient(135deg,color-mix(in srgb,var(--mesh-a) 42%,var(--bg)) 0%,color-mix(in srgb,var(--mesh-b) 42%,var(--bg)) 100%)!important;background-attachment:fixed}
+html[data-style="glass"][data-mode="dark"] body{background-image:linear-gradient(135deg,color-mix(in srgb,var(--mesh-a) 26%,var(--bg)) 0%,color-mix(in srgb,var(--mesh-b) 26%,var(--bg)) 100%)!important}
+html[data-style="glass"] :is(.hero,.book,.side,.calendar-panel,.panel,.stat-card,.modal,.empty,.selected-day-panel,.comparison-cell,.type-item,.detail-note,.import-help,.book-quote,.timeline-card){background:var(--glass-card)!important;border:1px solid var(--glass-line)!important;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.35)!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);color:var(--ink)}
+html[data-style="glass"][data-mode="dark"] :is(.hero,.book,.side,.calendar-panel,.panel,.stat-card,.modal,.empty,.selected-day-panel,.comparison-cell,.type-item,.detail-note,.import-help,.book-quote,.timeline-card){border-color:rgba(255,255,255,.14)!important;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html[data-style="glass"] .app{position:relative;z-index:1}
+html[data-style="glass"] .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(192px,.7fr);align-items:end;gap:24px;padding:34px 38px;min-height:205px;border-radius:30px 12px 30px 12px}
+html[data-style="glass"] .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--mesh-a) 26%,transparent) 0%,transparent 68%);opacity:.55;pointer-events:none}
+html[data-style="glass"] .hero>div{position:relative;z-index:1}
+html[data-style="glass"] .hero h2{font-family:Georgia,"Songti SC",serif;font-size:34px;letter-spacing:.5px;font-weight:500;line-height:1.35}
+html[data-style="glass"] .hero p{color:var(--muted)}
+html[data-style="glass"] .hero-stats{display:grid;gap:9px;align-self:end}
+html[data-style="glass"] .hero-stat{padding:9px 13px;border-radius:14px;background:color-mix(in srgb,var(--glass-card) 60%,transparent);border:1px solid var(--glass-line)}
+html[data-style="glass"] .side{border-radius:24px 10px 24px 10px;padding:18px}
+html[data-style="glass"] .books{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:dense;gap:16px}
+html[data-style="glass"] .book{grid-column:span 3;border-radius:20px}
+html[data-style="glass"] .book .cover{height:170px;border-radius:18px 18px 4px 4px}
+html[data-style="glass"] .book:nth-child(8n+1){grid-column:span 5;grid-row:span 2;border-radius:28px 10px 28px 10px}
+html[data-style="glass"] .book:nth-child(8n+1) .cover{height:268px}
+html[data-style="glass"] .book:nth-child(8n+2){grid-column:span 4}
+html[data-style="glass"] .book:nth-child(8n+4),html[data-style="glass"] .book:nth-child(8n+6){grid-column:span 4}
+html[data-style="glass"] .stats-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+html[data-style="glass"] .stat-card{grid-column:span 2;border-radius:20px 8px 20px 8px}
+html[data-style="glass"] .stat-card:nth-child(1),html[data-style="glass"] .stat-card:nth-child(2){grid-column:span 3}
+html[data-style="glass"] .calendar-panel{border-radius:26px 12px 26px 12px}
+html[data-style="glass"] .cal-day{background:color-mix(in srgb,var(--glass-card) 42%,transparent);border-color:var(--glass-line)}
+html[data-style="glass"] .cal-day.heat-2{background:color-mix(in srgb,var(--mesh-b) 20%,var(--glass-card))!important}
+html[data-style="glass"] .cal-day.heat-3{background:color-mix(in srgb,var(--mesh-b) 34%,var(--glass-card))!important}
+html[data-style="glass"] .cal-day.heat-4{background:color-mix(in srgb,var(--mesh-c) 42%,var(--glass-card))!important}
+html[data-style="glass"] .cal-day.selected{background:color-mix(in srgb,var(--mesh-a) 40%,var(--glass-card))!important;box-shadow:inset 0 0 0 2px var(--mesh-a),0 6px 18px rgba(34,29,74,.14)!important}
+html[data-style="glass"] :is(.btn,.cal-nav-btn,.month,.tiny,.view-switch button,.shelf-mode .btn){border-radius:14px;border:1px solid rgba(255,255,255,.55)!important;color:var(--ink)!important;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.28))!important;box-shadow:5px 5px 14px rgba(37,32,76,.16),-5px -5px 14px rgba(255,255,255,.68);transition:transform .15s ease,box-shadow .15s ease}
+html[data-style="glass"] :is(.btn,.cal-nav-btn,.month,.tiny,.view-switch button,.shelf-mode .btn):active{transform:translateY(1px);box-shadow:inset 4px 4px 9px rgba(37,32,76,.22),inset -4px -4px 9px rgba(255,255,255,.72)}
+html[data-style="glass"] .btn.primary{background:linear-gradient(145deg,var(--mesh-a),var(--green))!important;color:#fff!important;border-color:transparent!important;box-shadow:5px 5px 16px rgba(37,32,76,.22),-3px -3px 10px rgba(255,255,255,.5)}
+html[data-style="glass"][data-mode="dark"] :is(.btn,.cal-nav-btn,.month,.tiny,.view-switch button,.shelf-mode .btn){border-color:rgba(255,255,255,.13)!important;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035))!important;box-shadow:5px 5px 14px rgba(0,0,0,.48),-4px -4px 12px rgba(255,255,255,.06)}
+html[data-style="glass"][data-mode="dark"] :is(.btn,.cal-nav-btn,.month,.tiny,.view-switch button,.shelf-mode .btn):active{box-shadow:inset 4px 4px 10px rgba(0,0,0,.5),inset -4px -4px 10px rgba(255,255,255,.05)}
+html[data-style="glass"] .tabs{border-bottom-color:var(--glass-line)}
+html[data-style="glass"] .field,html[data-style="glass"] .form-row input,html[data-style="glass"] .form-row select,html[data-style="glass"] .form-row textarea{background:color-mix(in srgb,var(--glass-card) 70%,transparent);border-color:var(--glass-line);color:var(--ink)}
+html[data-style="glass"] .chip{background:color-mix(in srgb,var(--mesh-b) 26%,transparent);color:var(--ink)}
+html[data-style="glass"] .logo{border-radius:16px 6px 16px 6px;background:linear-gradient(145deg,var(--mesh-a),var(--green));box-shadow:5px 5px 14px rgba(37,32,76,.2)}
+.fab{position:fixed;right:22px;bottom:22px;z-index:9;display:none;flex-direction:column;align-items:flex-end;gap:10px}
+html[data-style="glass"] .fab{display:flex}
+.fab-main{width:58px;height:58px;border-radius:20px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(145deg,var(--mesh-a),var(--green));color:#fff;font-size:27px;line-height:1;box-shadow:6px 6px 18px rgba(37,32,76,.28),-4px -4px 14px rgba(255,255,255,.55);transition:transform .2s ease}
+.fab.open .fab-main{transform:rotate(45deg)}
+.fab-menu{display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+.fab-item{padding:10px 14px;border-radius:13px;border:1px solid var(--glass-line);background:var(--glass-card);backdrop-filter:blur(16px);color:var(--ink);font-size:12px;box-shadow:4px 4px 12px rgba(37,32,76,.18);opacity:0;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease}
+.fab.open .fab-item{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:900px){html[data-style="glass"] .books{grid-template-columns:repeat(8,minmax(0,1fr))}html[data-style="glass"] .book{grid-column:span 4}html[data-style="glass"] .book:nth-child(8n+1){grid-column:span 8;grid-row:span 1}html[data-style="glass"] .book:nth-child(8n+1) .cover{height:210px}}
+@media(max-width:640px){html[data-style="glass"] .hero{grid-template-columns:1fr;padding:24px;border-radius:22px 10px 22px 10px}html[data-style="glass"] .hero h2{font-size:27px}html[data-style="glass"] .hero-stats{grid-template-columns:repeat(3,1fr);gap:6px}html[data-style="glass"] .hero-stat{padding:8px}html[data-style="glass"] .books{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}html[data-style="glass"] .book,html[data-style="glass"] .book:nth-child(n){grid-column:span 1;grid-row:span 1}html[data-style="glass"] .book .cover,html[data-style="glass"] .book:nth-child(8n+1) .cover{height:160px}html[data-style="glass"] .stats-grid{grid-template-columns:repeat(2,1fr)}html[data-style="glass"] .stat-card,html[data-style="glass"] .stat-card:nth-child(n){grid-column:span 1}}
+@media(prefers-reduced-motion:reduce){html[data-style="glass"] :is(.btn,.fab-main,.fab-item){transition:none}}
+html[data-style="glass"] .eyebrow{background:transparent!important;border:0!important;color:var(--muted);width:max-content;font-weight:600;letter-spacing:3px}
+html[data-style="glass"][data-mode="dark"] .cal-event{color:#eef2f5!important;background:color-mix(in srgb,var(--book-event-bg,#e5ebdf) 44%,#1b2230)!important}
 </style>
 </head>
 <body>
+<div class="art-bg" id="artBg" aria-hidden="true"></div>
 <div id="pwaNotice" class="pwa-notice" role="status" aria-live="polite">
   <div class="pwa-notice-text"><strong id="pwaNoticeTitle">把阅屿添加到手机桌面</strong><div id="pwaNoticeBody">安装后可以像普通应用一样点击图标打开。Android 可尝试安装；iPhone 请用 Safari 的“分享 → 添加到主屏幕”。</div></div>
   <div class="pwa-notice-actions"><button id="pwaInstallBtn" class="pwa-action" hidden>安装阅屿</button><button id="pwaDismissBtn" class="pwa-dismiss" aria-label="关闭提示">×</button></div>
@@ -223,10 +283,10 @@ html[data-mode="dark"] .cal-day.selected{background:#3a4a3c!important;box-shadow
     <input id="search" class="field search" placeholder="⌕ 搜索书名、作者、类型或笔记…">
     <select id="statusFilter" class="field"><option value="all">全部状态</option><option value="已完结">已完结</option><option value="阅读中">阅读中</option><option value="弃读">弃读</option><option value="想读">想读</option></select>
     <select id="typeFilter" class="field"><option value="all">全部类型</option></select>
-    <select id="sortBy" class="field"><option value="recent">最近完结</option><option value="title">书名 A-Z</option><option value="author">作者 A-Z</option><option value="words">字数从多到少</option><option value="start">开始阅读时间</option></select>
+    <select id="sortBy" class="field"><option value="start" selected>开始阅读时间</option><option value="recent">最近完结</option><option value="title">书名 A-Z</option><option value="author">作者 A-Z</option><option value="words">字数从多到少</option></select>
   </div>
-  <div class="content-head shelf-content-head"><div><h3 id="listTitle">我的藏书</h3><div class="muted" id="listSub">把喜欢的故事收进书架</div></div><div class="shelf-head-actions"><div class="view-switch" id="viewSwitch"><button data-view="grid" class="active" title="书墙视图">▦ 书墙</button><button data-view="timeline" title="时间轴视图">☰ 时间轴</button></div><div class="muted" id="resultCount">0 本书</div><button class="btn primary" id="addBtn">＋ 新增书籍</button></div></div>
-  <div id="shelfLayout" class="layout"><aside class="side"><h4>阅读年份</h4><select id="yearFilter" class="field side-year"><option value="all">全部年份</option></select><h4 style="margin-top:5px">完结月份</h4><div class="month-list" id="monthList"></div></aside><div id="bookGrid" class="books"></div></div>
+  <div class="content-head shelf-content-head"><div><h3 id="listTitle">我的藏书</h3><div class="muted" id="listSub">把喜欢的故事收进书架</div></div><div class="shelf-head-actions"><button class="btn author-clear hide" id="authorClear" type="button">作者 ×</button><div class="view-switch" id="viewSwitch"><button data-view="grid" class="active" title="书墙视图">▦ 书墙</button><button data-view="timeline" title="时间轴视图">☰ 时间轴</button></div><div class="muted" id="resultCount">0 本书</div><button class="btn primary" id="addBtn">＋ 新增书籍</button></div></div>
+  <div id="shelfLayout" class="layout"><aside class="side"><h4>阅读年份</h4><select id="yearFilter" class="field side-year"><option value="all">全部年份</option></select><h4 style="margin-top:9px"><button class="side-toggle" id="authorToggle" type="button" aria-expanded="false">作者 ▾</button></h4><div class="author-list" id="authorList" hidden></div><h4 style="margin-top:9px">完结月份</h4><div class="month-list" id="monthList"></div></aside><div id="bookGrid" class="books"></div></div>
 </section>
 <section id="archiveView" class="hide">
   <div class="toolbar"><select id="archiveMode" class="field"><option value="month">按年月归档</option><option value="author">按作者归档</option><option value="type">按小说类型归档</option></select><select id="archiveYear" class="field"><option value="all">全部年份</option></select></div>
@@ -248,7 +308,8 @@ html[data-mode="dark"] .cal-day.selected{background:#3a4a3c!important;box-shadow
   <div class="panel achievements-panel"><div class="achievement-heading"><div><h3>阅读成就</h3><p class="muted">把读过的书，变成值得收藏的小小里程碑。</p></div><span class="achievement-count" id="achievementCount">0 / 0 已解锁</span></div><div id="readingAchievements" class="achievement-grid"></div><p class="achievement-footnote">成就根据当前统计范围内已有的完结日期与字数计算；不统计未记录的阅读天数，也不会推断连续阅读。</p></div>
   <div id="annualReport" class="annual-report"></div>
 </section>
-<div class="footer">阅屿 · Read Isle v38　—　故事有岸，阅读无边</div>
+<div class="fab" id="fab"><div class="fab-menu"><button class="fab-item" id="fabAdd" type="button">＋ 添加书籍</button><button class="fab-item" id="fabCal" type="button">▦ 阅读日历</button><button class="fab-item" id="fabTop" type="button">↑ 回到顶部</button></div><button class="fab-main" id="fabToggle" type="button" aria-label="快捷操作" aria-expanded="false">＋</button></div>
+<div class="footer">阅屿 · Read Isle v41　—　故事有岸，阅读无边</div>
 </div>
 
 <div class="modal-backdrop" id="bookModal"><div class="modal"><div class="modal-head"><h2 id="modalTitle">新增书籍</h2><button class="close" data-close="bookModal">×</button></div>
@@ -284,6 +345,7 @@ html[data-mode="dark"] .cal-day.selected{background:#3a4a3c!important;box-shadow
 <div id="batchWarnings"></div><div class="batch-preview" id="batchPreview"><div class="muted" style="padding:18px">粘贴文字后点击“解析并预览”。</div></div></div></div>
 <div class="modal-backdrop" id="detailModal"><div class="modal"><div class="modal-head"><h2>藏书详情</h2><button class="close" data-close="detailModal">×</button></div><div id="detailContent"></div><div class="modal-foot"><button class="btn" id="detailEdit">编辑</button><button class="btn" id="detailDelete">删除</button><button class="btn primary" data-close="detailModal">完成</button></div></div></div>
 
+<div class="modal-backdrop" id="finishModal"><div class="modal"><div class="modal-head"><h2>把这天的读完记录标记到哪本书？</h2><button class="close" data-close="finishModal">×</button></div><p class="muted" id="finishHint">从还没有完结日期的书中选一本，或直接新增一本。</p><div class="finish-list" id="finishList"></div><div class="modal-foot"><button class="btn" id="finishAddNew" type="button">＋ 新增一本书</button><button class="btn primary" data-close="finishModal">取消</button></div></div></div>
 <div class="modal-backdrop" id="accountModal"><div class="modal"><div class="modal-head"><h2>账号与云端同步</h2><button class="close" data-close="accountModal">×</button></div>
 <div class="panel" style="padding:12px;margin-bottom:14px"><strong id="cloudStatus">尚未连接云端</strong><div class="muted" id="cloudHint" style="margin-top:5px;font-size:13px">配置 Supabase 后，可用邮箱注册登录并在设备间同步书架。</div></div>
 <div class="form-grid"><div class="form-row full"><label for="accountEmail">邮箱</label><input class="field" id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="form-row full"><label for="accountPassword">密码</label><input class="field" id="accountPassword" type="password" autocomplete="current-password" minlength="6" placeholder="至少 6 位"></div></div>
@@ -292,10 +354,14 @@ html[data-mode="dark"] .cal-day.selected{background:#3a4a3c!important;box-shadow
 </div></div>
 <div class="modal-backdrop" id="appearanceModal"><div class="modal"><div class="modal-head"><h2>外观设置</h2><button class="close" data-close="appearanceModal">×</button></div>
 <div class="form-grid">
+<div class="form-row full"><label for="styleSelect">视觉风格</label><select id="styleSelect"><option value="paper">纸质书卷（原版）</option><option value="glass">艺术玻璃 · 便当网格</option></select><small class="muted">艺术玻璃使用半透明卡片、非对称便当网格、新拟物按钮和悬浮操作按钮；原有数据与纸质风格完全保留。</small></div>
+<div class="form-row"><label for="gradientA">渐变色 A</label><input id="gradientA" type="color" value="#c8b8e8"></div>
+<div class="form-row"><label for="gradientB">渐变色 B</label><input id="gradientB" type="color" value="#a8d8c8"></div>
 <div class="form-row full"><label for="modeSelect">显示模式</label><select id="modeSelect"><option value="light">浅色（纸质书卷）</option><option value="dark">深色（夜间护眼）</option><option value="auto">跟随系统</option></select><small class="muted">深色模式会保留墨绿质感，同时把纸卡与文字反相。也可用右上角「夜间」按钮快速切换。</small></div>
 <div class="form-row"><label for="themeColor">主题主色</label><input id="themeColor" type="color" value="#788b72"></div>
 <div class="form-row"><label for="paperColor">卡片底色</label><input id="paperColor" type="color" value="#fffdf8"></div>
 <div class="form-row full"><label for="panelOpacity">卡片透明度：<strong id="opacityValue">94%</strong></label><input id="panelOpacity" type="range" min="45" max="100" value="94"></div>
+<div class="form-row full"><label for="wallpaperBlur">背景模糊：<strong id="blurValue">8px</strong></label><input id="wallpaperBlur" type="range" min="0" max="24" value="8"><small class="muted">壁纸生效时可调，数值越大背景越柔和；文字和卡片保持清晰。0px 为不模糊。</small></div>
 <div class="form-row full"><label for="wallpaperFile">上传壁纸底图</label><input id="wallpaperFile" type="file" accept="image/*"><div class="muted">支持手机相册图片。建议使用柔和、低对比度图片；系统会自动压缩。壁纸只保存在当前浏览器，清理浏览器数据前请先备份。</div><button class="btn" type="button" id="removeWallpaper" style="width:max-content">移除壁纸</button></div>
 <div class="form-row full"><label>预览</label><div id="appearancePreview" style="border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--paper)">阅屿 · 把读过的故事，好好收藏。</div></div>
 </div><div class="modal-foot"><button class="btn" id="resetAppearance" type="button">恢复默认</button><button class="btn primary" id="saveAppearance" type="button">应用外观</button></div></div></div>
@@ -323,7 +389,7 @@ function ensureSupabaseSDK(){
 <script>
 const KEY='read-isle-books-v1';
 const palette={green:'linear-gradient(145deg,#a9b79d,#536b59)',brown:'linear-gradient(145deg,#c9a27e,#815c43)',blue:'linear-gradient(145deg,#9db9c0,#4d707b)',rose:'linear-gradient(145deg,#dfb6a8,#a96f73)',gold:'linear-gradient(145deg,#e0c88b,#9d7b44)',purple:'linear-gradient(145deg,#b6a6c7,#6d5c82)'};
-let books=[],activeTab='shelf',activeMonth='all',activeYear='all',detailId=null,uploadedCover=null,uploadedCoverRef=null,shelfViewMode='grid',calendarDate=new Date(new Date().getFullYear(),new Date().getMonth(),1),selectedCalendarDate=(new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0')+'-'+String(new Date().getDate()).padStart(2,'0')),waitingMode='none',appearance={theme:'#788b72',paper:'#fffdf8',opacity:94,wallpaper:'',mode:'light'};
+let books=[],activeTab='shelf',activeMonth='all',activeYear='all',activeAuthor='',detailId=null,uploadedCover=null,uploadedCoverRef=null,shelfViewMode='grid',calendarDate=new Date(new Date().getFullYear(),new Date().getMonth(),1),selectedCalendarDate=(new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0')+'-'+String(new Date().getDate()).padStart(2,'0')),waitingMode='none',appearance={theme:'#788b72',paper:'#fffdf8',opacity:94,wallpaper:'',mode:'light',style:'paper',blur:8,g1:'#c8b8e8',g2:'#a8d8c8'};
 const prefersDark=()=>window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
 const effectiveMode=()=>appearance.mode==='auto'?(prefersDark()?'dark':'light'):(appearance.mode||'light');
 const $=id=>document.getElementById(id);
@@ -385,11 +451,22 @@ function totalReadingDays(list){
  intervals.sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));let total=0,start=null,end=null;for(const [a,z] of intervals){if(start===null){start=a;end=z;continue}const next=new Date(end+'T00:00:00Z');next.setUTCDate(next.getUTCDate()+1);const adjacent=next.toISOString().slice(0,10);if(a<=adjacent){if(z>end)end=z}else{total+=Math.floor((Date.parse(end+'T00:00:00Z')-Date.parse(start+'T00:00:00Z'))/86400000)+1;start=a;end=z}}if(start!==null)total+=Math.floor((Date.parse(end+'T00:00:00Z')-Date.parse(start+'T00:00:00Z'))/86400000)+1;return total;
 }
 function renderHero(){ $('heroCount').textContent=books.length; $('heroWords').textContent=fmt(books.reduce((s,b)=>s+Number(b.words||0),0));$('heroDays').textContent=fmt(totalReadingDays(books));}
-function filteredBooks(){let q=$('search').value.trim().toLowerCase(),st=$('statusFilter').value,ty=$('typeFilter').value,yr=$('yearFilter').value;let arr=books.filter(b=>{if(activeTab==='waiting'&&b.status!=='想读')return false;if(activeTab==='shelf'&&b.status==='想读')return false;let hay=[b.title,b.author,b.type,b.notes,b.quote,...(Array.isArray(b.protagonists)?b.protagonists:[])].filter(Boolean).join(' ').toLowerCase();const noFinishDate=!b.finishDate;const matchesYear=yr==='all'||(noFinishDate&&activeMonth==='all')||yearOf(b)===yr;const matchesMonth=activeMonth==='all'||(!noFinishDate&&(b.finishDate||'').slice(5,7)===activeMonth);return (!q||hay.includes(q))&&(st==='all'||b.status===st)&&(ty==='all'||(ty==='未分类'?!(b.type||'').trim():(b.type||'').split(/[，,、/]/).map(x=>x.trim()).includes(ty)))&&matchesYear&&matchesMonth});let sort=$('sortBy').value;arr.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title,'zh'):sort==='author'?(a.author||'').localeCompare(b.author||'','zh'):sort==='words'?Number(b.words)-Number(a.words):sort==='start'?(b.startDate||'').localeCompare(a.startDate||''):(b.finishDate||'').localeCompare(a.finishDate||''));return arr}
+const authorOf=b=>((b.author||'').trim()||'作者未填写');
+function filteredBooks(){let q=$('search').value.trim().toLowerCase(),st=$('statusFilter').value,ty=$('typeFilter').value,yr=$('yearFilter').value;let arr=books.filter(b=>{if(activeTab==='waiting'&&b.status!=='想读')return false;if(activeTab==='shelf'&&b.status==='想读')return false;if(activeAuthor&&authorOf(b)!==activeAuthor)return false;let hay=[b.title,b.author,b.type,b.notes,b.quote,...(Array.isArray(b.protagonists)?b.protagonists:[])].filter(Boolean).join(' ').toLowerCase();const noFinishDate=!b.finishDate;const matchesYear=yr==='all'||(noFinishDate&&activeMonth==='all')||yearOf(b)===yr;const matchesMonth=activeMonth==='all'||(!noFinishDate&&(b.finishDate||'').slice(5,7)===activeMonth);return (!q||hay.includes(q))&&(st==='all'||b.status===st)&&(ty==='all'||(ty==='未分类'?!(b.type||'').trim():(b.type||'').split(/[，,、/]/).map(x=>x.trim()).includes(ty)))&&matchesYear&&matchesMonth});let sort=$('sortBy').value;arr.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title,'zh'):sort==='author'?(a.author||'').localeCompare(b.author||'','zh'):sort==='words'?Number(b.words)-Number(a.words):sort==='start'?(b.startDate||'').localeCompare(a.startDate||''):(b.finishDate||'').localeCompare(a.finishDate||''));return arr}
 function coverMarkup(b,detail=false){if(b.coverRef)return `<img data-cover-ref="${esc(b.coverRef)}" alt="${esc(b.title)} 封面" src="${coverCache.get(b.coverRef)||''}">`;if(b.cover)return `<img src="${esc(b.cover)}" alt="封面">`;return `<div class="cover-title">${esc(b.title)}<span class="cover-author">${esc(b.author||'')}</span></div>`}
 function card(b){return `<article class="book"><div class="cover" style="background:${palette[b.coverColor]||palette.green}">${coverMarkup(b)}</div><div class="book-body"><div class="book-title" title="${esc(b.title)}">${esc(b.title)}</div><div class="book-author">${esc(b.author||'作者未填写')}</div>${(Array.isArray(b.protagonists)?b.protagonists:[]).length?`<div class="book-protagonists">主角：${esc(b.protagonists.join('、'))}</div>`:''}${b.quote&&b.quote.trim()?`<div class="book-quote" title="${esc(b.quote)}">${esc(b.quote.trim())}</div>`:''}<div class="chips"><span class="chip ${b.status==='已完结'?'done':''}">${esc(b.status)}</span><span class="chip">${esc((b.type||'').trim()?b.type.split(/[，,、/]/)[0]:'未分类')}</span>${b.ratingGroup?`<span class="chip">${esc(b.ratingGroup)}</span>`:''}</div><div class="book-meta"><span>${fmt(b.words)} 字</span><span>${b.finishDate?dateText(b.finishDate):b.status==='阅读中'?'正在阅读':'未完结'}</span></div><div class="book-actions"><button class="tiny" onclick="showDetail('${b.id}')">查看详情</button><button class="tiny" onclick="editBook('${b.id}')">编辑</button></div></div></article>`}
 function renderMonths(){let counts={};doneBooks().forEach(b=>{if(yearOf(b)===$('yearFilter').value||$('yearFilter').value==='all'){let m=(b.finishDate||'').slice(5,7);if(m)counts[m]=(counts[m]||0)+1}});$('monthList').innerHTML=`<button class="month ${activeMonth==='all'?'active':''}" data-month="all">全部月份 <small>${Object.values(counts).reduce((a,b)=>a+b,0)}</small></button>`+Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')).map(m=>`<button class="month ${activeMonth===m?'active':''}" data-month="${m}">${Number(m)} 月 <small>${counts[m]||0}</small></button>`).join('');$('monthList').querySelectorAll('[data-month]').forEach(btn=>btn.onclick=()=>{activeMonth=btn.dataset.month;renderShelf()})}
-function renderShelf(){initFilters();renderMonths();let arr=filteredBooks();$('resultCount').textContent=arr.length+' 本书';$('listTitle').textContent=activeTab==='waiting'?'待看书架':activeMonth==='all'?'我的藏书':`${Number(activeMonth)} 月完结记录`;$('listSub').textContent=activeTab==='waiting'?'把想读的小说单独收藏，可按作者或类型整理':activeMonth==='all'?'把喜欢的故事收进书架':'根据完结日期筛选';if(activeTab==='waiting'&&waitingMode!=='none'){let groups={};arr.forEach(b=>{let k=waitingMode==='author'?(b.author||'作者未填写'):(b.type||'未分类');(groups[k]??=[]).push(b)});$('bookGrid').innerHTML=arr.length?Object.keys(groups).sort((a,b)=>a.localeCompare(b,'zh')).map(k=>`<div class="archive-group" style="grid-column:1/-1"><h3>${esc(k)} · ${groups[k].length} 本</h3><div class="books" style="grid-template-columns:repeat(auto-fill,minmax(145px,1fr))">${groups[k].map(card).join('')}</div></div>`).join(''):`<div class="empty"><b>待看书架还是空的</b>新增书籍时将状态设为「想读」，就会收录在这里。</div>`}else if(shelfViewMode==='timeline'&&arr.length){
+function renderAuthorList(){
+ const counts={};books.forEach(b=>{const a=authorOf(b);counts[a]=(counts[a]||0)+1});
+ const names=Object.keys(counts).sort((a,b)=>a.localeCompare(b,'zh'));
+ const list=$('authorList');
+ list.innerHTML=`<button class="author-new" id="authorNew" type="button" title="新增作者">＋</button>`+(names.length?names.map(a=>`<div class="author-row"><button class="author-open ${activeAuthor===a?'active':''}" data-author="${esc(a)}" title="查看该作者的书">${esc(a)}<small>${counts[a]}</small></button><button class="author-edit" data-edit="${esc(a)}" type="button" title="修改作者名">改</button><button class="author-add" data-add="${esc(a)}" type="button" title="添加该作者的书">＋</button></div>`).join(''):'<span class="muted">还没有作者记录。</span>');
+ $('authorNew').onclick=()=>{const name=prompt('输入新作者的名字：');if(name&&name.trim())openBookModal(null,{author:name.trim()})};
+ list.querySelectorAll('[data-author]').forEach(btn=>btn.onclick=()=>{const a=btn.dataset.author;activeAuthor=activeAuthor===a?'':a;activeMonth='all';if(activeTab!=='shelf')setTab('shelf');else renderShelf()});
+ list.querySelectorAll('[data-edit]').forEach(btn=>btn.onclick=()=>{const old=btn.dataset.edit;const name=prompt(`把「${old}」的所有书改作者为：`,old);if(!name||!name.trim()||name.trim()===old)return;const next=name.trim();books.forEach(b=>{if(authorOf(b)===old)b.author=next});if(activeAuthor===old)activeAuthor=next;if(save())render()});
+ list.querySelectorAll('[data-add]').forEach(btn=>btn.onclick=()=>openBookModal(null,{author:btn.dataset.add}));
+}
+function renderShelf(){initFilters();renderMonths();renderAuthorList();let arr=filteredBooks();$('resultCount').textContent=arr.length+' 本书';$('listTitle').textContent=activeAuthor?`${activeAuthor} 的书`:activeTab==='waiting'?'待看书架':activeMonth==='all'?'我的藏书':`${Number(activeMonth)} 月完结记录`;$('listSub').textContent=activeAuthor?'该作者的全部藏书；点击上方「作者 ×」取消筛选':activeTab==='waiting'?'把想读的小说单独收藏，可按作者或类型整理':activeMonth==='all'?'把喜欢的故事收进书架':'根据完结日期筛选';$('authorClear').classList.toggle('hide',!activeAuthor);$('authorClear').textContent=`作者：${activeAuthor} ×`;if(activeTab==='waiting'&&waitingMode!=='none'){let groups={};arr.forEach(b=>{let k=waitingMode==='author'?(b.author||'作者未填写'):(b.type||'未分类');(groups[k]??=[]).push(b)});$('bookGrid').innerHTML=arr.length?Object.keys(groups).sort((a,b)=>a.localeCompare(b,'zh')).map(k=>`<div class="archive-group" style="grid-column:1/-1"><h3>${esc(k)} · ${groups[k].length} 本</h3><div class="books" style="grid-template-columns:repeat(auto-fill,minmax(145px,1fr))">${groups[k].map(card).join('')}</div></div>`).join(''):`<div class="empty"><b>待看书架还是空的</b>新增书籍时将状态设为「想读」，就会收录在这里。</div>`}else if(shelfViewMode==='timeline'&&arr.length){
   const dated=arr.filter(b=>/^\d{4}-\d{2}-\d{2}$/.test(b.finishDate||'')).sort((a,b)=>b.finishDate.localeCompare(a.finishDate));
   const undated=arr.filter(b=>!/^\d{4}-\d{2}-\d{2}$/.test(b.finishDate||''));
   const timelineItem=b=>`<div class="timeline-item"><div class="timeline-date">${dateText(b.finishDate)}　·　${esc(b.status)}</div><div class="timeline-card" onclick="showDetail('${b.id}')"><div class="timeline-cover" style="background:${palette[b.coverColor]||palette.green}">${b.coverRef?`<img data-cover-ref="${esc(b.coverRef)}" alt="封面" src="${coverCache.get(b.coverRef)||''}">`:b.cover?`<img src="${esc(b.cover)}" alt="封面">`:esc(b.title.slice(0,4))}</div><div><div class="timeline-title">${esc(b.title)}</div><div class="timeline-meta">${esc(b.author||'作者未填写')}${b.type?' · '+esc(b.type):''}${b.words?' · '+fmt(b.words)+' 字':''}</div></div></div></div>`;
@@ -520,6 +597,21 @@ function exportAnnualReport(){
 
 function selectCalendarDay(iso){selectedCalendarDate=iso;renderCalendar()}
 function addBookOnDay(kind,iso){openBookModal(null,kind==='finish'?{startDate:iso,finishDate:iso,status:'已完结'}:{startDate:iso,status:'阅读中'})}
+let finishPickerDate='';
+function openFinishPicker(iso){
+ finishPickerDate=iso;
+ const pending=books.filter(b=>!b.finishDate&&b.status!=='弃读').sort((a,b)=>(b.startDate||'').localeCompare(a.startDate||''));
+ $('finishHint').textContent=`${iso.replaceAll('-','.')}：从下面选一本未完结的书，标记这天读完。`;
+ $('finishList').innerHTML=pending.length?pending.map(b=>`<div class="finish-row"><button type="button" onclick="markBookFinished('${b.id}')">${esc(b.title)} · ${esc(b.author||'作者未填写')}</button><small>${b.startDate?dateText(b.startDate):'未填开始日期'}</small></div>`).join(''):'<span class="muted">没有待完结的书，可以点下方新增一本。</span>';
+ $('finishModal').classList.add('open');
+}
+function markBookFinished(id){
+ const b=books.find(x=>x.id===id);if(!b)return;
+ b.finishDate=finishPickerDate;b.status='已完结';b.updatedAt=new Date().toISOString();
+ if(b.startDate&&b.startDate>finishPickerDate)b.startDate=finishPickerDate;
+ if(save()){render();$('finishModal').classList.remove('open')}
+}
+$('finishAddNew').onclick=()=>{const iso=finishPickerDate;$('finishModal').classList.remove('open');addBookOnDay('finish',iso)};
 function renderCalendar(){
  const y=calendarDate.getFullYear(),m=calendarDate.getMonth(),today=new Date(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();
  $('calendarMonthLabel').textContent=`${y} 年 ${m+1} 月`;
@@ -543,10 +635,10 @@ function renderCalendar(){
  }
  $('calendarGrid').innerHTML=cells;$('calendarEventCount').textContent=entries?`${entries} 条阅读记录`:'展示每本书从开始阅读到完结的整个期间；同一本书保持同一种颜色';
  const chosen=books.filter(b=>b.startDate&&b.startDate<=selectedCalendarDate&&(b.finishDate?selectedCalendarDate<=b.finishDate:(b.status==='阅读中'||b.status==='想读'?selectedCalendarDate<=today.toISOString().slice(0,10):false))).map(b=>({b,k:b.finishDate&&selectedCalendarDate===b.finishDate?'完结日':selectedCalendarDate===b.startDate?'开始阅读':'阅读中'}));
- $('selectedDayPanel').innerHTML=`<strong>${selectedCalendarDate.replaceAll('-','.')} · ${chosen.length?chosen.length+' 本阅读记录':'暂无书籍记录'}</strong>`+(chosen.length?chosen.map(e=>`<span class="day-book"><button onclick="showDetail('${e.b.id}')">${esc(e.b.shortName?.trim()||e.b.title)} · ${e.k}</button><button class="day-edit" onclick="editBook('${e.b.id}')" title="修改这本书">改</button></span>`).join(''):'<span>这一天还没有记录，可以直接添加。</span>')+`<div class="day-action-row"><button class="day-add" onclick="addBookOnDay('start','${selectedCalendarDate}')">＋ 这天开始读</button><button class="day-add" onclick="addBookOnDay('finish','${selectedCalendarDate}')">✓ 这天读完</button></div>`;
+ $('selectedDayPanel').innerHTML=`<strong>${selectedCalendarDate.replaceAll('-','.')} · ${chosen.length?chosen.length+' 本阅读记录':'暂无书籍记录'}</strong>`+(chosen.length?chosen.map(e=>`<span class="day-book"><button onclick="showDetail('${e.b.id}')">${esc(e.b.shortName?.trim()||e.b.title)} · ${e.k}</button><button class="day-edit" onclick="editBook('${e.b.id}')" title="修改这本书">改</button></span>`).join(''):'<span>这一天还没有记录，可以直接添加。</span>')+`<div class="day-action-row"><button class="day-add" onclick="addBookOnDay('start','${selectedCalendarDate}')">＋ 这天开始读</button><button class="day-add" onclick="openFinishPicker('${selectedCalendarDate}')">✓ 标记读完</button></div>`;
 }
 function render(){renderHero();renderCalendar();if(['shelf','waiting'].includes(activeTab))renderShelf();if(activeTab==='archive'){initFilters();renderArchive()}if(activeTab==='stats'){initFilters();renderStats()}if(activeTab==='ranking')renderRanking();hydrateCovers()}
-function setTab(tab){activeTab=tab;if(tab==='waiting'){activeMonth='all';$('statusFilter').value='all'}document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('shelfView').classList.toggle('hide',!['shelf','waiting'].includes(tab));$('waitingModes').classList.toggle('hide',tab!=='waiting');$('shelfLayout').classList.toggle('hide',tab==='waiting');$('bookGrid').classList.toggle('hide',tab==='waiting'&&false);$('archiveView').classList.toggle('hide',tab!=='archive');$('statsView').classList.toggle('hide',tab!=='stats');$('rankingView').classList.toggle('hide',tab!=='ranking');if(tab==='waiting'){$('shelfLayout').classList.remove('hide');$('bookGrid').classList.remove('hide')}render()}
+function setTab(tab){activeTab=tab;if(tab!=='shelf')activeAuthor='';if(tab==='waiting'){activeMonth='all';$('statusFilter').value='all'}document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('shelfView').classList.toggle('hide',!['shelf','waiting'].includes(tab));$('waitingModes').classList.toggle('hide',tab!=='waiting');$('shelfLayout').classList.toggle('hide',tab==='waiting');$('bookGrid').classList.toggle('hide',tab==='waiting'&&false);$('archiveView').classList.toggle('hide',tab!=='archive');$('statsView').classList.toggle('hide',tab!=='stats');$('rankingView').classList.toggle('hide',tab!=='ranking');if(tab==='waiting'){$('shelfLayout').classList.remove('hide');$('bookGrid').classList.remove('hide')}render()}
 const RANK_TIERS=['top0','顶级','还行吧','NPC','拉'];
 // 旧评级名 -> 新评级名，保证历史数据与旧笔记仍能识别
 const TIER_ALIAS={'夯':'top0','人上人':'还行吧'};
@@ -572,7 +664,7 @@ function updateSqlRankingStatus(){const el=$('sqlRankingStatus');if(!el)return;c
 function persistTierOrder(tier,ids){if(cloudUser&&supabaseClient&&sqlRankingState==='ready')sqlRankingState='pending';ids.forEach((id,i)=>{const b=books.find(x=>String(x.id)===String(id));if(b&&b.ratingGroup===tier)b.rankOrder=i+1});if(save()){renderRanking();setCloudStatus(cloudUser?'排行榜顺序已保存，正在同步':'排行榜顺序已保存在本机','每个评级的排序分别保存；登录云同步后也会随书籍数据同步。')}}
 function bindRankingDrag(){let dragged=null;document.querySelectorAll('.rank-card').forEach(card=>{card.addEventListener('dragstart',e=>{dragged=card;card.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',card.dataset.rankId)});card.addEventListener('dragend',()=>{card.classList.remove('dragging');document.querySelectorAll('.rank-card').forEach(c=>c.classList.remove('drag-over'));dragged=null});card.addEventListener('dragover',e=>{if(!dragged||dragged.dataset.rankTier!==card.dataset.rankTier)return;e.preventDefault();card.classList.add('drag-over');e.dataTransfer.dropEffect='move'});card.addEventListener('dragleave',()=>card.classList.remove('drag-over'));card.addEventListener('drop',e=>{e.preventDefault();card.classList.remove('drag-over');if(!dragged||dragged===card||dragged.dataset.rankTier!==card.dataset.rankTier)return;const list=card.parentElement;const rect=card.getBoundingClientRect();list.insertBefore(dragged,e.clientY<rect.top+rect.height/2?card:card.nextSibling);const ids=[...list.querySelectorAll('.rank-card')].map(c=>c.dataset.rankId);persistTierOrder(card.dataset.rankTier,ids)})});document.querySelectorAll('.ranking-list').forEach(list=>{list.addEventListener('dragover',e=>{if(!dragged||dragged.dataset.rankTier!==list.dataset.rankList)return;e.preventDefault()});list.addEventListener('drop',e=>{if(!dragged||dragged.dataset.rankTier!==list.dataset.rankList)return;e.preventDefault();if(e.target.closest('.rank-card'))return;list.appendChild(dragged);persistTierOrder(list.dataset.rankList,[...list.querySelectorAll('.rank-card')].map(c=>c.dataset.rankId))})})}
 function updateNotesCount(){const el=$('notes');if(el&&$('notesCount'))$('notesCount').textContent=String((el.value||'').length)}
-function openBookModal(b,preset){$('bookForm').reset();$('deleteFromBook').classList.toggle('hide',!b);uploadedCover=null;uploadedCoverRef=b?.coverRef||null;$('coverFile').value='';$('bookId').value=b?.id||'';$('modalTitle').textContent=b?'编辑书籍':'新增书籍';$('title').value=b?.title||'';$('shortName').value=b?.shortName||'';$('author').value=b?.author||'';$('protagonists').value=(Array.isArray(b?.protagonists)?b.protagonists:typeof b?.protagonists==='string'?b.protagonists.split(/[，,、/；;]+/):[]).join('、');$('type').value=b?.type||'';$('words').value=b?.words||'';$('chapterCount').value=b?.chapterCount||'';$('ratingGroup').value=normalizeTier(b?.ratingGroup||'');$('relationshipTags').value=b?.relationshipTags||'';$('status').value=b?.status||'已完结';$('coverColor').value=b?.coverColor||'green';$('startDate').value=b?.startDate||'';$('finishDate').value=b?.finishDate||'';$('notes').value=b?.notes||'';$('quote').value=b?.quote||'';uploadedCover=b?.cover||null;if(preset){if(preset.startDate)$('startDate').value=preset.startDate;if(preset.finishDate)$('finishDate').value=preset.finishDate;if(preset.status)$('status').value=preset.status}$('bookModal').classList.add('open')}
+function openBookModal(b,preset){$('bookForm').reset();$('deleteFromBook').classList.toggle('hide',!b);uploadedCover=null;uploadedCoverRef=b?.coverRef||null;$('coverFile').value='';$('bookId').value=b?.id||'';$('modalTitle').textContent=b?'编辑书籍':'新增书籍';$('title').value=b?.title||'';$('shortName').value=b?.shortName||'';$('author').value=b?.author||'';$('protagonists').value=(Array.isArray(b?.protagonists)?b.protagonists:typeof b?.protagonists==='string'?b.protagonists.split(/[，,、/；;]+/):[]).join('、');$('type').value=b?.type||'';$('words').value=b?.words||'';$('chapterCount').value=b?.chapterCount||'';$('ratingGroup').value=normalizeTier(b?.ratingGroup||'');$('relationshipTags').value=b?.relationshipTags||'';$('status').value=b?.status||'已完结';$('coverColor').value=b?.coverColor||'green';$('startDate').value=b?.startDate||'';$('finishDate').value=b?.finishDate||'';$('notes').value=b?.notes||'';$('quote').value=b?.quote||'';uploadedCover=b?.cover||null;if(preset){if(preset.author)$('author').value=preset.author;if(preset.startDate)$('startDate').value=preset.startDate;if(preset.finishDate)$('finishDate').value=preset.finishDate;if(preset.status)$('status').value=preset.status}$('bookModal').classList.add('open')}
 function editBook(id){let b=books.find(x=>x.id===id);if(b)openBookModal(b)}
 function showDetail(id){let b=books.find(x=>x.id===id);if(!b)return;detailId=id;$('detailContent').innerHTML=`<div class="detail-cover" style="background:${palette[b.coverColor]||palette.green}">${b.coverRef?`<img data-cover-ref="${esc(b.coverRef)}" alt="封面" src="${coverCache.get(b.coverRef)||''}">`:b.cover?`<img src="${b.cover}" alt="封面">`:`<div>${esc(b.title)}<div style="font-size:12px;margin-top:10px;opacity:.8">${esc(b.author||'')}</div></div>`}</div><h3 style="margin:0 0 8px">${esc(b.title)}</h3><div class="muted">${esc(b.author||'作者未填写')} · ${esc(b.type||'未分类')} · ${esc(b.status)}</div>${(Array.isArray(b.protagonists)?b.protagonists:[]).length?`<div class="detail-note" style="margin-top:10px"><strong>主角：</strong>${esc(b.protagonists.join('、'))}</div>`:''}${b.relationshipTags?`<div class="detail-note"><strong>关系设定 / 标签：</strong>${esc(b.relationshipTags)}</div>`:''}${b.quote&&b.quote.trim()?`<div class="detail-note"><strong>一句话摘录 / 关键句</strong><div style="margin-top:6px;font-family:Georgia,'Songti SC',serif">${esc(b.quote.trim())}</div></div>`:''}<div class="type-list" style="margin-top:14px"><div class="type-item">收录字数<b>${fmt(b.words)} 字</b></div><div class="type-item">章节数<b>${b.chapterCount?fmt(b.chapterCount)+' 章':'未记录'}</b></div>${b.ratingGroup?`<div class="type-item">个人评价<b>${esc(b.ratingGroup)}</b></div>`:''}<div class="type-item">开始阅读<b>${dateText(b.startDate)}</b></div><div class="type-item">完结日期<b>${dateText(b.finishDate)}</b></div><div class="type-item">阅读耗时<b>${duration(b)!==null?duration(b)+' 天':'日期不完整'}</b></div></div><div class="detail-note">${esc(b.notes||'还没有写下阅读笔记。')}</div>`;$('detailModal').classList.add('open')}
 function removeBook(id){let b=books.find(x=>x.id===id);if(!b||!confirm(`确定删除《${b.title}》吗？此操作无法撤销。`))return;if(b.coverRef){CoverDB.del(b.coverRef);coverCache.delete(b.coverRef)}books=books.filter(x=>x.id!==id);save();$('detailModal').classList.remove('open')}
@@ -600,7 +692,9 @@ $('detailDelete').onclick=()=>removeBook(detailId);
 $('addBtn').onclick=()=>openBookModal(null);
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('open'));
 document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));document.querySelectorAll('[data-waitmode]').forEach(b=>b.onclick=()=>{waitingMode=b.dataset.waitmode;document.querySelectorAll('[data-waitmode]').forEach(x=>x.classList.toggle('active',x===b));renderShelf()});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('authorToggle').onclick=()=>{const list=$('authorList'),open=list.hidden;list.hidden=!open;$('authorToggle').textContent=open?'作者 ▴':'作者 ▾';$('authorToggle').setAttribute('aria-expanded',String(open))};
+$('authorClear').onclick=()=>{activeAuthor='';renderShelf()};document.querySelectorAll('[data-waitmode]').forEach(b=>b.onclick=()=>{waitingMode=b.dataset.waitmode;document.querySelectorAll('[data-waitmode]').forEach(x=>x.classList.toggle('active',x===b));renderShelf()});
 document.querySelectorAll('#viewSwitch button').forEach(b=>b.onclick=()=>{shelfViewMode=b.dataset.view;document.querySelectorAll('#viewSwitch button').forEach(x=>x.classList.toggle('active',x===b));renderShelf()});
 ['search','statusFilter','typeFilter','sortBy','yearFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',()=>{if(id==='yearFilter')activeMonth='all';renderShelf()}));
 $('notes').addEventListener('input',updateNotesCount);
@@ -703,34 +797,69 @@ $('batchAiBtn').hidden=!AI_IMPORT_ENABLED;$('batchAiBtn').style.display=AI_IMPOR
 $('batchAiBtn').onclick=aiImport;
 $('batchCommitBtn').onclick=()=>{const selected=[...document.querySelectorAll('[data-batch-index]:checked')].map(el=>batchCandidates[Number(el.dataset.batchIndex)]).filter(c=>c&&!c.existingId);if(!selected.length){alert('请至少选择一本新书。');return}if(!confirm(`即将向当前个人书架新增 ${selected.length} 本书。已存在的同名作品不会覆盖，只有点击确认后才保存。是否继续？`))return;const before=books;const now=new Date().toISOString();const added=selected.map((c,i)=>({id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+i,title:c.title.slice(0,120),shortName:'',calendarColor:'',author:c.author||'',protagonists:c.protagonists?c.protagonists.split(/[×xX、，,／/]+/).map(x=>x.trim()).filter(Boolean):[],type:c.type||'',words:Number(c.words)||0,chapterCount:Number(c.chapterCount)||0,ratingGroup:c.ratingGroup||'',relationshipTags:c.relationshipTags||'',status:'已完结',coverColor:'green',startDate:c.startDate||'',finishDate:c.finishDate||'',notes:c.notes||'',cover:null,createdAt:now,updatedAt:now,finishTime:c.finishTime||'',dateSource:c.dateSource||'',source:'批量文字导入'}));books=[...added,...books];if(!save()){books=before;return}activeMonth='all';$('search').value='';$('statusFilter').value='all';$('typeFilter').value='all';$('yearFilter').value='all';setTab('shelf');render();$('batchImportModal').classList.remove('open');alert(`已导入 ${added.length} 本到当前个人书架。数据只会随当前登录账号同步，不会向其他用户分发。`)};
 
+function updateMeshVars(theme){
+ const root=document.documentElement;
+ root.style.setProperty('--mesh-a',appearance.g1||hexMix(theme,'#c8b8e8',.35));
+ root.style.setProperty('--mesh-b',appearance.g2||hexMix(theme,'#a8d8c8',.35));
+}
 function applyAppearance(){
- const dark=effectiveMode()==='dark';
+ const dark=effectiveMode()==='dark',glass=appearance.style==='glass';
  document.documentElement.setAttribute('data-mode',dark?'dark':'light');
+ document.documentElement.setAttribute('data-style',glass?'glass':'paper');
  const theme=appearance.theme||'#788b72',paper=appearance.paper||'#fffdf8';
  document.documentElement.style.setProperty('--green',theme);
- document.documentElement.style.setProperty('--green2',hexMix(theme,dark?'#1d241f':'#ffffff',dark?.72:.84));
- document.documentElement.style.setProperty('--custom-paper',dark?'#1d241f':paper);
- document.documentElement.style.setProperty('--bg',dark?'#121712':hexMix(paper,'#e7e4d9',.35));
- document.documentElement.style.setProperty('--line',hexMix(theme,dark?'#1d241f':'#ffffff',dark?.66:.72));
- document.documentElement.style.setProperty('--brown',hexMix(theme,'#8b6247',.55));
- document.documentElement.style.setProperty('--panel-alpha',String((appearance.opacity??94)/100));
- document.documentElement.style.setProperty('--panel-opacity-percent',dark?'100%':String(appearance.opacity??94)+'%');
- if(appearance.wallpaper&&!dark){document.documentElement.style.setProperty('--wallpaper-image',`url("${appearance.wallpaper}")`);document.documentElement.style.setProperty('--wallpaper-wash','0.24')}
- else{document.documentElement.style.setProperty('--wallpaper-image','none');document.documentElement.style.setProperty('--wallpaper-wash','0')}
+ updateMeshVars(theme);
+ document.documentElement.style.setProperty('--wallpaper-blur',String(appearance.blur??8)+'px');
+ if(glass){
+  document.documentElement.style.setProperty('--green2',dark?'rgba(255,255,255,.08)':'rgba(255,255,255,.42)');
+  document.documentElement.style.setProperty('--custom-paper',dark?'rgba(23,28,44,.62)':'rgba(255,255,255,.56)');
+  document.documentElement.style.setProperty('--bg',dark?'#0d1120':'#eef0fb');
+  document.documentElement.style.setProperty('--line',dark?'rgba(255,255,255,.15)':'rgba(255,255,255,.58)');
+  document.documentElement.style.setProperty('--glass-card',dark?'rgba(23,28,44,.58)':'rgba(255,255,255,.58)');
+  document.documentElement.style.setProperty('--glass-line',dark?'rgba(255,255,255,.14)':'rgba(255,255,255,.62)');
+  document.documentElement.style.setProperty('--brown',hexMix(theme,'#8b6247',.45));
+  document.documentElement.style.setProperty('--panel-alpha','1');
+  document.documentElement.style.setProperty('--panel-opacity-percent','100%');
+  document.documentElement.style.setProperty('--wallpaper-image',appearance.wallpaper?`url("${appearance.wallpaper}")`:'none');
+  document.documentElement.style.setProperty('--wallpaper-wash','0');
+ }else{
+  document.documentElement.style.setProperty('--green2',hexMix(theme,dark?'#1d241f':'#ffffff',dark?.72:.84));
+  document.documentElement.style.setProperty('--custom-paper',dark?'#1d241f':paper);
+  document.documentElement.style.setProperty('--bg',dark?'#121712':hexMix(paper,'#e7e4d9',.35));
+  document.documentElement.style.setProperty('--line',hexMix(theme,dark?'#1d241f':'#ffffff',dark?.66:.72));
+  document.documentElement.style.setProperty('--brown',hexMix(theme,'#8b6247',.55));
+  document.documentElement.style.setProperty('--panel-alpha',String((appearance.opacity??94)/100));
+  document.documentElement.style.setProperty('--panel-opacity-percent',dark?'100%':String(appearance.opacity??94)+'%');
+  if(appearance.wallpaper&&!dark){document.documentElement.style.setProperty('--wallpaper-image',`url("${appearance.wallpaper}")`);document.documentElement.style.setProperty('--wallpaper-wash','0.24')}
+  else{document.documentElement.style.setProperty('--wallpaper-image','none');document.documentElement.style.setProperty('--wallpaper-wash','0')}
+ }
  const mb=$('modeBtn');if(mb){const next=dark?'light':'dark';mb.textContent=dark?'☀ 日间':'◐ 夜间';mb.title=dark?'切换到浅色模式':'切换到深色模式';mb.dataset.next=next}
 }
 function hexMix(hex1,hex2,weight){const a=hex1.replace('#',''),b=hex2.replace('#','');if(a.length!==6||b.length!==6)return hex1;let out='#';for(let i=0;i<3;i++){const x=parseInt(a.slice(i*2,i*2+2),16),y=parseInt(b.slice(i*2,i*2+2),16);out+=Math.round(x*(1-weight)+y*weight).toString(16).padStart(2,'0')}return out}
 function loadAppearance(){try{appearance={...appearance,...JSON.parse(localStorage.getItem('read-isle-appearance-v1')||'{}')}}catch(e){}applyAppearance()}
-function syncAppearanceForm(){ $('themeColor').value=appearance.theme||'#788b72';$('paperColor').value=appearance.paper||'#fffdf8';$('panelOpacity').value=appearance.opacity??94;$('opacityValue').textContent=($('panelOpacity').value)+'%';if($('modeSelect'))$('modeSelect').value=appearance.mode||'light';$('appearancePreview').style.backgroundColor=$('paperColor').value;$('appearancePreview').style.backgroundImage=appearance.wallpaper?`url('${appearance.wallpaper}')`:'none';$('appearancePreview').style.backgroundSize='cover';$('appearancePreview').style.color=$('themeColor').value}
+function syncAppearanceForm(){ $('themeColor').value=appearance.theme||'#788b72';$('paperColor').value=appearance.paper||'#fffdf8';$('panelOpacity').value=appearance.opacity??94;$('opacityValue').textContent=($('panelOpacity').value)+'%';$('wallpaperBlur').value=appearance.blur??8;$('blurValue').textContent=$('wallpaperBlur').value+'px';$('gradientA').value=appearance.g1||'#c8b8e8';$('gradientB').value=appearance.g2||'#a8d8c8';if($('styleSelect'))$('styleSelect').value=appearance.style||'paper';if($('modeSelect'))$('modeSelect').value=appearance.mode||'light';$('appearancePreview').style.backgroundColor=$('paperColor').value;$('appearancePreview').style.backgroundImage=appearance.wallpaper?`url('${appearance.wallpaper}')`:'none';$('appearancePreview').style.backgroundSize='cover';$('appearancePreview').style.color=$('themeColor').value}
 $('appearanceBtn').onclick=()=>{$('appearanceModal').classList.add('open');syncAppearanceForm()};
 $('panelOpacity').oninput=()=>{$('opacityValue').textContent=$('panelOpacity').value+'%';$('appearancePreview').style.opacity=String($('panelOpacity').value/100);document.documentElement.style.setProperty('--panel-opacity-percent',$('panelOpacity').value+'%')};
-$('themeColor').oninput=()=>{$('appearancePreview').style.color=$('themeColor').value;document.documentElement.style.setProperty('--green',$('themeColor').value);document.documentElement.style.setProperty('--green2',hexMix($('themeColor').value,'#ffffff',.84));document.documentElement.style.setProperty('--line',hexMix($('themeColor').value,'#ffffff',.72));document.documentElement.style.setProperty('--brown',hexMix($('themeColor').value,'#8b6247',.55))};
+$('themeColor').oninput=()=>{$('appearancePreview').style.color=$('themeColor').value;document.documentElement.style.setProperty('--green',$('themeColor').value);updateMeshVars($('themeColor').value);if(appearance.style!=='glass'){document.documentElement.style.setProperty('--green2',hexMix($('themeColor').value,'#ffffff',.84));document.documentElement.style.setProperty('--line',hexMix($('themeColor').value,'#ffffff',.72));document.documentElement.style.setProperty('--brown',hexMix($('themeColor').value,'#8b6247',.55))}};
+$('wallpaperBlur').oninput=()=>{$('blurValue').textContent=$('wallpaperBlur').value+'px';document.documentElement.style.setProperty('--wallpaper-blur',$('wallpaperBlur').value+'px')};
+$('styleSelect').onchange=()=>{const glass=$('styleSelect').value==='glass';$('appearancePreview').style.borderRadius=glass?'18px 6px 18px 6px':'12px';$('appearancePreview').style.backdropFilter=glass?'blur(18px)':'none'};
+$('gradientA').oninput=()=>{appearance.g1=$('gradientA').value;updateMeshVars(appearance.theme||'#788b72')};
+$('gradientB').oninput=()=>{appearance.g2=$('gradientB').value;updateMeshVars(appearance.theme||'#788b72')};
 $('paperColor').oninput=()=>{$('appearancePreview').style.backgroundColor=$('paperColor').value;document.documentElement.style.setProperty('--custom-paper',$('paperColor').value);document.documentElement.style.setProperty('--bg',hexMix($('paperColor').value,'#e7e4d9',.35))};
 $('wallpaperFile').onchange=async e=>{let f=e.target.files?.[0];if(!f)return;try{appearance.wallpaper=await imageToDataURL(f,1200,.60);$('appearancePreview').style.backgroundImage=`url('${appearance.wallpaper}')`;$('appearancePreview').style.backgroundSize='cover';alert('壁纸已载入预览，点击“应用外观”保存。')}catch(err){alert('读取壁纸失败。请尝试 JPG 或 PNG 图片，并使用浏览器打开网页。')}};
 $('removeWallpaper').onclick=()=>{appearance.wallpaper='';$('wallpaperFile').value='';$('appearancePreview').style.backgroundImage='none';alert('壁纸已移除，点击“应用外观”保存设置。')};
-$('saveAppearance').onclick=()=>{appearance.theme=$('themeColor').value;appearance.paper=$('paperColor').value;appearance.opacity=Number($('panelOpacity').value);appearance.mode=$('modeSelect')?$('modeSelect').value:'light';try{localStorage.setItem('read-isle-appearance-v1',JSON.stringify(appearance));applyAppearance();$('appearanceModal').classList.remove('open');render();queueCloudSave()}catch(e){alert('保存外观失败，可能是壁纸图片过大或浏览器存储空间不足。请换一张更小的图片后重试。')}};
-$('resetAppearance').onclick=()=>{appearance={theme:'#788b72',paper:'#fffdf8',opacity:94,wallpaper:'',mode:'light'};$('wallpaperFile').value='';syncAppearanceForm();applyAppearance()};
+$('saveAppearance').onclick=()=>{appearance.theme=$('themeColor').value;appearance.paper=$('paperColor').value;appearance.opacity=Number($('panelOpacity').value);appearance.blur=Number($('wallpaperBlur').value);appearance.g1=$('gradientA').value;appearance.g2=$('gradientB').value;appearance.style=$('styleSelect')?$('styleSelect').value:'paper';appearance.mode=$('modeSelect')?$('modeSelect').value:'light';try{localStorage.setItem('read-isle-appearance-v1',JSON.stringify(appearance));applyAppearance();$('appearanceModal').classList.remove('open');render();queueCloudSave()}catch(e){alert('保存外观失败，可能是壁纸图片过大或浏览器存储空间不足。请换一张更小的图片后重试。')}};
+$('resetAppearance').onclick=()=>{appearance={theme:'#788b72',paper:'#fffdf8',opacity:94,wallpaper:'',mode:'light',style:'paper',blur:8,g1:'#c8b8e8',g2:'#a8d8c8'};$('wallpaperFile').value='';syncAppearanceForm();applyAppearance()};
 $('modeBtn').onclick=()=>{appearance.mode=effectiveMode()==='dark'?'light':'dark';try{localStorage.setItem('read-isle-appearance-v1',JSON.stringify(appearance))}catch(e){}applyAppearance();queueCloudSave()};
+(function setupFab(){
+ const fab=$('fab'),toggle=$('fabToggle');
+ const close=()=>{fab.classList.remove('open');toggle.setAttribute('aria-expanded','false')};
+ toggle.onclick=()=>{const open=fab.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))};
+ $('fabAdd').onclick=()=>{close();openBookModal(null)};
+ $('fabCal').onclick=()=>{close();setTab('shelf');document.querySelector('.calendar-panel')?.scrollIntoView({behavior:'smooth',block:'start'})};
+ $('fabTop').onclick=()=>{close();window.scrollTo({top:0,behavior:'smooth'})};
+ document.addEventListener('click',e=>{if(fab.classList.contains('open')&&!fab.contains(e.target))close()});
+})();
 if(window.matchMedia){const mq=window.matchMedia('(prefers-color-scheme: dark)');const onSys=()=>{if(appearance.mode==='auto')applyAppearance()};if(mq.addEventListener)mq.addEventListener('change',onSys);else if(mq.addListener)mq.addListener(onSys)}
 
 $('calPrev').onclick=()=>{calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()-1,1);renderCalendar()};
