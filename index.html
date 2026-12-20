@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>阅屿 · Read Isle v41</title>
+<title>阅屿 · Read Isle v43</title>
 <meta name="theme-color" content="#788b72">
 <meta name="description" content="阅屿 Read Isle：个人阅读书架、阅读日历与笔记。支持安装到手机，并在访问过后离线查看本机书架。">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -249,6 +249,138 @@ html[data-style="glass"] .fab{display:flex}
 @media(prefers-reduced-motion:reduce){html[data-style="glass"] :is(.btn,.fab-main,.fab-item){transition:none}}
 html[data-style="glass"] .eyebrow{background:transparent!important;border:0!important;color:var(--muted);width:max-content;font-weight:600;letter-spacing:3px}
 html[data-style="glass"][data-mode="dark"] .cal-event{color:#eef2f5!important;background:color-mix(in srgb,var(--book-event-bg,#e5ebdf) 44%,#1b2230)!important}
+/* v42 书架收藏感：统一间距、悬停微动画、评价等级视觉区分（克制、低饱和） */
+.books{gap:16px}
+.book{transition:transform .22s ease,box-shadow .22s ease}
+.book:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(61,73,62,.16)}
+.cover img{transition:transform .35s ease}
+.book:hover .cover img{transform:scale(1.04)}
+html[data-style="glass"] .book:hover{box-shadow:0 22px 50px rgba(34,29,74,.22),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.chip.tier{border:1px solid transparent}
+.chip.tier-t0{background:color-mix(in srgb,var(--brown) 20%,var(--custom-paper));color:var(--brown);font-weight:700}
+.chip.tier-t1{background:color-mix(in srgb,var(--green) 18%,var(--custom-paper));color:var(--green);font-weight:600}
+.chip.tier-t2{background:color-mix(in srgb,#6b8ca8 16%,var(--custom-paper));color:#5d7d97}
+.chip.tier-t3{background:color-mix(in srgb,var(--muted) 12%,var(--custom-paper));color:var(--muted)}
+.chip.tier-t4{background:color-mix(in srgb,var(--rose) 12%,var(--custom-paper));color:var(--rose)}
+html[data-mode="dark"] .chip.tier-t2{color:#9dbcd6}
+html[data-style="glass"] .chip.tier-t0{background:color-mix(in srgb,var(--brown) 30%,var(--glass-card));color:var(--brown)}
+html[data-style="glass"] .chip.tier-t1{background:color-mix(in srgb,var(--green) 28%,var(--glass-card));color:var(--green)}
+html[data-style="glass"] .chip.tier-t2{background:color-mix(in srgb,#6b8ca8 26%,var(--glass-card));color:#5d7d97}
+html[data-style="glass"][data-mode="dark"] .chip.tier-t2{color:#9dbcd6}
+html[data-style="glass"] .chip.tier-t3{background:color-mix(in srgb,var(--muted) 18%,var(--glass-card));color:var(--muted)}
+html[data-style="glass"] .chip.tier-t4{background:color-mix(in srgb,var(--rose) 20%,var(--glass-card));color:var(--rose)}
+@media(prefers-reduced-motion:reduce){.book:hover{transform:none}.book:hover .cover img{transform:none}}
+/* v42 同步状态徽标 + 备份提醒 */
+.sync-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;font-size:11px;line-height:1;background:color-mix(in srgb,var(--custom-paper) 80%,transparent);border:1px solid var(--line);color:var(--muted);white-space:nowrap;cursor:default}
+.sync-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
+.sync-badge.s-synced{color:var(--green)}.sync-badge.s-synced .dot{background:var(--green)}
+.sync-badge.s-pending{color:var(--brown)}.sync-badge.s-pending .dot{background:#d09a4e}
+.sync-badge.s-saving{color:#5d7d97}.sync-badge.s-saving .dot{background:#5d7d97;animation:syncPulse 1s ease-in-out infinite}
+.sync-badge.s-error{color:var(--rose)}.sync-badge.s-error .dot{background:var(--rose)}
+@keyframes syncPulse{0%,100%{opacity:1}50%{opacity:.3}}
+html[data-style="glass"] .sync-badge{background:var(--glass-card);border-color:var(--glass-line);backdrop-filter:blur(12px)}
+.backup-tip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:11px 15px;border:1px solid color-mix(in srgb,var(--brown) 26%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--brown) 8%,var(--custom-paper));color:var(--ink);font-size:12px;line-height:1.6}
+.backup-tip b{color:var(--brown)}
+.backup-tip .tip-spacer{flex:1}
+.backup-tip button{padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:11px}
+.backup-tip button.tip-primary{background:var(--green);color:#fff;border-color:transparent}
+html[data-style="glass"] .backup-tip{background:var(--glass-card);border-color:var(--glass-line);backdrop-filter:blur(14px)}
+@media(prefers-reduced-motion:reduce){.sync-badge.s-saving .dot{animation:none}}
+/* ===== v43 设计系统：留白、层级、统一控件 ===== */
+:root{--ds-display:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;--ds-ui:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body{font-family:var(--ds-ui)}
+.app{max-width:1240px;margin:0 auto}
+.top{margin-bottom:22px;gap:14px;padding-top:2px}
+.brand{gap:11px}
+.logo{width:40px;height:40px;border-radius:12px;font-size:21px;font-family:var(--ds-display);box-shadow:none}
+.brand h1{font-family:var(--ds-display);font-size:21px;font-weight:600;letter-spacing:.02em;line-height:1.2;margin:0}
+.brand .sub{font-size:9px;letter-spacing:.14em;opacity:.55;margin-top:2px}
+.top-actions{gap:9px;align-items:center}
+.sync-badge{background:transparent;border:0;padding:0 2px;font-size:11px}
+html[data-style="glass"] .sync-badge{background:transparent;border:0;backdrop-filter:none}
+.btn,.ds-icon{transition:background .18s,border-color .18s,transform .12s,box-shadow .18s}
+.btn{border-radius:10px;padding:8px 13px;font-size:12.5px}
+.btn:active,.ds-icon:active{transform:translateY(1px)}
+.btn.primary{box-shadow:0 3px 10px color-mix(in srgb,var(--green) 22%,transparent)}
+.ds-icon{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:16px;line-height:1;cursor:pointer}
+html[data-style="glass"] .ds-icon{background:var(--glass-card);border-color:var(--glass-line);backdrop-filter:blur(12px)}
+.ds-more-wrap{position:relative}
+.ds-more{position:absolute;right:0;top:calc(100% + 8px);min-width:172px;z-index:60;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 50px rgba(35,40,35,.16);display:none}
+.ds-more.open{display:block;animation:dsMenuIn .16s ease-out}
+.ds-more button{display:block;width:100%;text-align:left;padding:9px 11px;border:0;background:transparent;border-radius:8px;font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.ds-more button:hover{background:color-mix(in srgb,var(--green) 10%,var(--paper))}
+@keyframes dsMenuIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+/* Hero：排版承担视觉，不再靠色块 */
+.hero{border-radius:18px;padding:30px 34px;gap:28px;background:var(--paper);border:1px solid var(--line);box-shadow:none}
+html[data-style="paper"] .hero{background:linear-gradient(115deg,color-mix(in srgb,var(--green2) 62%,var(--paper)),var(--paper) 72%)}
+html[data-style="glass"] .hero{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:0;background:var(--glass-card);border-color:var(--glass-line);box-shadow:0 12px 40px rgba(30,25,60,.06)}
+html[data-style="glass"] .hero-stats{display:flex;align-self:center;gap:0}
+.hero-copy{max-width:560px}
+.eyebrow{background:transparent!important;border:0!important;width:max-content}
+.hero .eyebrow,.calendar-head .eyebrow{font-size:10px;letter-spacing:.16em;font-weight:500;color:var(--brown);opacity:.85}
+.hero h2{font-family:var(--ds-display);font-size:31px;font-weight:600;letter-spacing:.01em;line-height:1.3;margin:11px 0 8px}
+.hero p{font-size:12.5px;line-height:1.7}
+.hero-stats{gap:0;align-items:stretch}
+.hero-stat{display:flex;flex-direction:column;justify-content:center;padding:2px 22px;border:0;border-left:1px solid var(--line);border-radius:0;background:none;gap:2px}
+.hero-stat:first-child{border-left:0;padding-left:0}
+.hero-stat strong{font-family:var(--ds-display);font-size:27px;font-weight:600;line-height:1.1;color:var(--ink)}
+.hero-stat span{font-size:11px}
+.hero-stat small{font-size:10px;opacity:.65;margin-top:2px}
+html[data-style="glass"] .hero-stat{padding:2px 22px;background:none;border:0;border-left:1px solid var(--glass-line);border-radius:0}
+html[data-style="glass"] .hero-stat:first-child{border-left:0;padding-left:0}
+/* 日历：细色带替代书名堆叠，详情交给当日面板 */
+.calendar-panel{padding:20px 24px;border-radius:18px}
+.calendar-head{margin-bottom:16px}
+.calendar-heading{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.calendar-heading strong{font-family:var(--ds-display);font-size:19px;font-weight:600}
+.calendar-heading span{font-size:11px}
+.cal-nav-btn{width:30px;height:30px;border-radius:9px}
+.calendar-grid{gap:6px}
+.cal-weekday{font-size:10.5px;letter-spacing:.06em;padding:0 0 8px}
+.cal-day{min-height:64px;padding:7px;border-radius:10px;cursor:pointer}
+.cal-num{font-family:var(--ds-display);font-size:12px;margin-bottom:5px}
+.cal-bars{display:flex;flex-direction:column;gap:3px;margin-top:2px}
+.cal-bars i{display:block;height:4px;border-radius:2px;background:var(--book-event-bg)}
+.cal-more{font-size:9px;margin-top:3px}
+.calendar-foot{font-size:11px;line-height:1.7}
+.selected-day-panel{background:color-mix(in srgb,var(--green2) 34%,var(--paper));border:1px solid var(--line);padding:11px 13px;border-radius:11px}
+html[data-style="glass"] .selected-day-panel{background:var(--glass-card);border-color:var(--glass-line)}
+.tabs{gap:2px;margin-bottom:20px}
+.tab{padding:11px 16px;font-size:13px}
+.tab.active{font-weight:600}
+.toolbar{gap:8px;margin-bottom:16px}
+.books{gap:16px}
+.book{border-radius:14px}
+.book-title{font-family:var(--ds-display);font-size:15px}
+/* 表单：分组呈现，而不是一次铺满 */
+.form-section{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;margin-top:2px}
+.form-section:first-child{border-top:0;padding-top:0;margin-top:0}
+.form-section-title{font-family:var(--ds-display);font-size:13px;font-weight:600;color:var(--brown);margin:0 0 12px;letter-spacing:.04em}
+.form-section .form-grid{gap:12px}
+.form-row label{font-size:11.5px;margin-bottom:5px}
+.form-row input,.form-row select,.form-row textarea{min-height:38px;border-radius:9px;font-size:12.5px}
+.form-row small,.form-row .muted{font-size:10px;opacity:.72}
+.modal{border-radius:18px;padding:26px}
+.modal-head{margin-bottom:16px}
+.modal-head h2{font-family:var(--ds-display);font-size:20px;font-weight:600}
+@media(max-width:820px){
+ .top{flex-wrap:wrap;gap:12px}
+ .top-actions{width:100%;justify-content:flex-end}
+ .hero{flex-direction:column;align-items:flex-start;padding:24px}
+ .hero-copy{max-width:none}
+ .hero-stats{width:100%;border-top:1px solid var(--line);padding-top:16px;justify-content:space-between}
+ html[data-style="glass"] .hero{flex-direction:column;align-items:flex-start;padding:24px}
+ html[data-style="glass"] .hero-stats{width:100%;display:flex;border-top-color:var(--glass-line);padding-top:16px;justify-content:space-between}
+ .hero-stat{padding:0 12px}
+ .hero-stat:first-child{padding-left:0}
+ html[data-style="glass"] .hero-stat{padding:0 12px}
+ html[data-style="glass"] .hero-stat:first-child{padding-left:0}
+ .calendar-panel{padding:16px}
+ .cal-day{min-height:52px;padding:5px}
+ .form-section .form-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.ds-more.open{animation:none}.btn,.ds-icon{transition:none}}
 </style>
 </head>
 <body>
@@ -260,11 +392,12 @@ html[data-style="glass"][data-mode="dark"] .cal-event{color:#eef2f5!important;ba
 <div class="app">
 <header class="top">
   <div class="brand"><div class="logo">屿</div><div><h1>阅屿 <span style="font-weight:400;color:var(--brown)">· Read Isle</span></h1><div class="sub">YOUR PERSONAL READING ISLAND</div></div></div>
-  <div class="top-actions"><button class="btn" id="modeBtn" title="切换明暗模式">◐ 夜间</button><button class="btn" id="accountBtn">账号 / 云同步</button><button class="btn" id="exportBtn">导出数据</button><button class="btn" id="importBtn">导入备份</button><button class="btn" id="importTxtBtn">导入 TXT</button><button class="btn" id="batchImportBtn">批量导入文字</button><button class="btn" id="appearanceBtn">外观设置</button><input id="importFile" type="file" accept="application/json" class="hide"><input id="importTxtFile" type="file" accept=".txt,text/plain" multiple class="hide"></div>
+  <div class="top-actions"><span class="sync-badge" id="syncBadge" title="本机数据状态"><i class="dot"></i><span id="syncBadgeText">仅存本机</span></span><button class="ds-icon" id="modeBtn" title="切换明暗模式" aria-label="切换明暗模式">◐</button><button class="btn primary" id="topAddBtn">＋ 新增书籍</button><div class="ds-more-wrap"><button class="ds-icon" id="moreBtn" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false">⋯</button><div class="ds-more" id="moreMenu" role="menu"><button id="accountBtn" role="menuitem">账号 / 云同步</button><button id="exportBtn" role="menuitem">导出数据</button><button id="importBtn" role="menuitem">导入备份</button><button id="importTxtBtn" role="menuitem">导入 TXT</button><button id="batchImportBtn" role="menuitem">批量导入文字</button><button id="appearanceBtn" role="menuitem">外观设置</button></div></div><input id="importFile" type="file" accept="application/json" class="hide"><input id="importTxtFile" type="file" accept=".txt,text/plain" multiple class="hide"></div>
 </header>
+<div class="backup-tip hide" id="backupTip"><span>📦 <b>建议导出一次备份</b>：数据主要保存在这台设备上，清理浏览器数据或换设备前请先导出 JSON。</span><span class="tip-spacer"></span><button class="tip-primary" id="backupTipExport">立即导出</button><button id="backupTipLater">以后再说</button></div>
 <section class="hero">
-  <div><div class="eyebrow">A LITTLE ISLAND OF STORIES</div><h2>把读过的故事，好好收藏。</h2><p>每一本书，都是一段去过的远方。<br>在这里，记录阅读、整理回忆，也看见自己的成长。</p></div>
-  <div class="hero-stats"><div class="hero-stat"><strong id="heroCount">0</strong><span>本藏书</span></div><div class="hero-stat"><strong id="heroWords">0</strong><span>累计字数</span></div><div class="hero-stat"><strong id="heroDays">0</strong><span>阅读天数</span><small style="display:block;font-size:11px;opacity:.72;margin-top:3px">同一天只计 1 天</small></div></div>
+  <div class="hero-copy"><div class="eyebrow">私人阅读档案</div><h2>把读过的故事，好好收藏。</h2><p>每一本书，都是一段去过的远方。</p></div>
+  <div class="hero-stats"><div class="hero-stat"><strong id="heroCount">0</strong><span>本藏书</span></div><div class="hero-stat"><strong id="heroWords">0</strong><span>累计字数</span></div><div class="hero-stat"><strong id="heroDays">0</strong><span>阅读天数</span><small>同一天只计一次</small></div></div>
 </section>
 
 <section class="calendar-panel">
@@ -273,7 +406,7 @@ html[data-style="glass"][data-mode="dark"] .cal-event{color:#eef2f5!important;ba
     <div class="calendar-nav"><button class="cal-nav-btn" id="calPrev" aria-label="上个月">‹</button><button class="cal-nav-btn" id="calToday">今天</button><button class="cal-nav-btn" id="calNext" aria-label="下个月">›</button></div>
   </div>
   <div class="calendar-grid" id="calendarGrid"></div>
-  <div class="calendar-foot">每本书使用专属颜色；底色越深表示当天在读的书越多。点击日期可高亮当天并在下方添加或修改书籍；点击书名条查看详情。</div><div class="heat-legend" id="heatLegend" style="margin-top:8px"><span>阅读密度</span><i></i><i class="heat-2"></i><i class="heat-3"></i><i class="heat-4"></i><span>多</span></div><div id="selectedDayPanel" class="selected-day-panel"></div>
+  <div class="calendar-foot">每本书用一种颜色标识，颜色越深表示当天在读的书越多。点击日期查看当天书名，并在下方添加或修改书籍。</div><div class="heat-legend" id="heatLegend" style="margin-top:8px"><span>阅读密度</span><i></i><i class="heat-2"></i><i class="heat-3"></i><i class="heat-4"></i><span>多</span></div><div id="selectedDayPanel" class="selected-day-panel"></div>
 </section>
 
 <nav class="tabs"><button class="tab active" data-tab="shelf">我的书架</button><button class="tab" data-tab="waiting">待看书架</button><button class="tab" data-tab="archive">阅读归档</button><button class="tab" data-tab="stats">阅读统计</button><button class="tab" data-tab="ranking">喜欢排行</button></nav>
@@ -309,27 +442,34 @@ html[data-style="glass"][data-mode="dark"] .cal-event{color:#eef2f5!important;ba
   <div id="annualReport" class="annual-report"></div>
 </section>
 <div class="fab" id="fab"><div class="fab-menu"><button class="fab-item" id="fabAdd" type="button">＋ 添加书籍</button><button class="fab-item" id="fabCal" type="button">▦ 阅读日历</button><button class="fab-item" id="fabTop" type="button">↑ 回到顶部</button></div><button class="fab-main" id="fabToggle" type="button" aria-label="快捷操作" aria-expanded="false">＋</button></div>
-<div class="footer">阅屿 · Read Isle v41　—　故事有岸，阅读无边</div>
+<div class="footer">阅屿 · Read Isle v43　—　故事有岸，阅读无边</div>
 </div>
 
 <div class="modal-backdrop" id="bookModal"><div class="modal"><div class="modal-head"><h2 id="modalTitle">新增书籍</h2><button class="close" data-close="bookModal">×</button></div>
 <form id="bookForm"><input type="hidden" id="bookId"><div class="form-grid">
+<section class="form-section"><h3 class="form-section-title">基础信息</h3><div class="form-grid">
 <div class="form-row"><label for="title">书名 *</label><input id="title" required maxlength="120" placeholder="输入小说名称"></div>
-<div class="form-row"><label for="shortName">小说名字缩写（显示在日历）</label><input id="shortName" maxlength="16" placeholder="例如：雾港来信"><small class="muted">建议填写 2–6 个字；留空时日历显示完整书名。</small></div>
+<div class="form-row"><label for="shortName">小说名字缩写</label><input id="shortName" maxlength="16" placeholder="例如：雾港来信"><small class="muted">2–6 个字，留空则显示完整书名。</small></div>
 <div class="form-row"><label for="author">作者</label><input id="author" maxlength="100" placeholder="作者名"></div>
 <div class="form-row"><label for="type">小说类型 / 标签</label><input id="type" placeholder="例如：无限流、娱乐圈"></div>
-<div class="form-row full"><label for="protagonists">主角名字（可填写多个）</label><input id="protagonists" maxlength="500" placeholder="例如：林栖、周屿、许知夏"><small class="muted">多个主角请用顿号、逗号或斜线分隔；TXT 导入时也会尝试识别主角信息。</small></div>
+<div class="form-row full"><label for="protagonists">主角名字（可填多个）</label><input id="protagonists" maxlength="500" placeholder="例如：林栖、周屿、许知夏"><small class="muted">用顿号或逗号分隔，TXT 导入时也会尝试识别。</small></div>
+</div></section>
+<section class="form-section"><h3 class="form-section-title">阅读信息</h3><div class="form-grid">
+<div class="form-row"><label for="status">阅读状态</label><select id="status"><option>已完结</option><option>阅读中</option><option>想读</option><option>弃读</option></select></div>
+<div class="form-row"><label for="startDate">开始阅读日期</label><input id="startDate" type="date"></div>
+<div class="form-row"><label for="finishDate">完结日期</label><input id="finishDate" type="date"></div>
 <div class="form-row"><label for="words">收录字数</label><input id="words" type="number" min="0" step="1" placeholder="例如：1200000"></div>
 <div class="form-row"><label for="chapterCount">章节数</label><input id="chapterCount" type="number" min="0" step="1" placeholder="例如：168"></div>
 <div class="form-row"><label for="ratingGroup">个人评价等级</label><select id="ratingGroup"><option value="">暂未评价</option><option>top0</option><option>顶级</option><option>还行吧</option><option>NPC</option><option>拉</option></select></div>
 <div class="form-row full"><label for="relationshipTags">关系设定 / 作品标签</label><input id="relationshipTags" maxlength="1000" placeholder="例如：青梅竹马；慢热、成长"></div>
-<div class="form-row"><label for="status">阅读状态</label><select id="status"><option>已完结</option><option>阅读中</option><option>想读</option><option>弃读</option></select></div>
+</div></section>
+<section class="form-section"><h3 class="form-section-title">封面与文字</h3><div class="form-grid">
 <div class="form-row"><label for="coverColor">封面底色（未上传图片时）</label><select id="coverColor"><option value="green">鼠尾草绿</option><option value="brown">暖木棕</option><option value="blue">雾海蓝</option><option value="rose">晚霞粉</option><option value="gold">麦穗金</option><option value="purple">暮色紫</option></select></div>
-<div class="form-row"><label for="startDate">开始阅读日期</label><input id="startDate" type="date"></div>
-<div class="form-row"><label for="finishDate">完结日期</label><input id="finishDate" type="date"></div>
-<div class="form-row full"><label for="coverFile">自定义封面图片（可选）</label><input id="coverFile" type="file" accept="image/*"><div class="muted">图片会保存在当前浏览器中。建议使用较小的 JPG / PNG 图片。</div><button type="button" class="btn" id="removeCover" style="width:max-content">移除自定义封面</button></div>
-<div class="form-row full"><label for="quote">一句话摘录 / 关键句（显示在书架卡片上）</label><textarea id="quote" maxlength="500" style="min-height:76px" placeholder="写下一句想留住的话；留空则不在书架卡片显示。建议控制在一两句话。"></textarea><div class="muted">最多 500 字。会显示在书架卡片和书籍详情中；只填写你想保存的文字。</div></div>
-<div class="form-row full"><label for="notes">阅读笔记 / 感想</label><textarea id="notes" placeholder="记下喜欢的情节、人物，或某个想反复回味的瞬间…"></textarea><div class="muted note-counter"><span id="notesCount">0</span> 字 · 笔记会随书籍一起保存，也可以通过搜索找回</div></div>
+<div class="form-row full"><label for="coverFile">自定义封面图片（可选）</label><input id="coverFile" type="file" accept="image/*"><button type="button" class="btn" id="removeCover" style="width:max-content">移除自定义封面</button><small class="muted">图片保存在当前浏览器，建议用较小的 JPG / PNG。</small></div>
+<div class="form-row full"><label for="quote">一句话摘录</label><textarea id="quote" maxlength="500" style="min-height:76px" placeholder="写下一句想留住的话；留空则不在书架卡片显示。"></textarea><small class="muted">最多 500 字，会显示在书架卡片上。</small></div>
+<div class="form-row full"><label for="notes">阅读笔记 / 感想</label><textarea id="notes" placeholder="记下喜欢的情节、人物，或某个想反复回味的瞬间…"></textarea><div class="muted note-counter"><span id="notesCount">0</span> 字</div></div>
+</div></section>
+</div>
 </div><div class="modal-foot" style="justify-content:space-between;flex-wrap:wrap"><button type="button" class="btn hide" id="deleteFromBook">删除这本书</button><div style="display:flex;gap:8px;margin-left:auto"><button type="button" class="btn" data-close="bookModal">取消</button><button class="btn primary" type="submit">保存书籍</button></div></div></form>
 </div></div>
 <div class="modal-backdrop" id="batchImportModal"><div class="modal" style="width:min(1050px,100%)"><div class="modal-head"><h2>批量导入阅读记录</h2><button class="close" data-close="batchImportModal">×</button></div>
@@ -432,7 +572,7 @@ async function load(){try{let raw=localStorage.getItem(KEY);if(raw===null)raw=se
  assignCalendarColors()}catch(e){books=[]}}
 function save(){
  assignCalendarColors();const raw=JSON.stringify(books);
- try{localStorage.setItem(KEY,raw);render();queueCloudSave();return true}
+ try{localStorage.setItem(KEY,raw);bumpBackupCount();if(cloudUser&&supabaseClient&&cloudReady)setSyncBadge('pending','有改动待同步');render();queueCloudSave();return true}
  catch(e){
   try{sessionStorage.setItem(KEY,raw);render();alert('本次更改已暂存在当前浏览器会话中，但未能长期保存。请先导出 JSON 备份，并使用普通浏览器打开。');return true}
   catch(e2){alert('保存失败：浏览器存储空间不足或被限制。请先导出已有数据，移除较大的封面图片，或在 Chrome / Safari 中打开。');return false}
@@ -454,7 +594,8 @@ function renderHero(){ $('heroCount').textContent=books.length; $('heroWords').t
 const authorOf=b=>((b.author||'').trim()||'作者未填写');
 function filteredBooks(){let q=$('search').value.trim().toLowerCase(),st=$('statusFilter').value,ty=$('typeFilter').value,yr=$('yearFilter').value;let arr=books.filter(b=>{if(activeTab==='waiting'&&b.status!=='想读')return false;if(activeTab==='shelf'&&b.status==='想读')return false;if(activeAuthor&&authorOf(b)!==activeAuthor)return false;let hay=[b.title,b.author,b.type,b.notes,b.quote,...(Array.isArray(b.protagonists)?b.protagonists:[])].filter(Boolean).join(' ').toLowerCase();const noFinishDate=!b.finishDate;const matchesYear=yr==='all'||(noFinishDate&&activeMonth==='all')||yearOf(b)===yr;const matchesMonth=activeMonth==='all'||(!noFinishDate&&(b.finishDate||'').slice(5,7)===activeMonth);return (!q||hay.includes(q))&&(st==='all'||b.status===st)&&(ty==='all'||(ty==='未分类'?!(b.type||'').trim():(b.type||'').split(/[，,、/]/).map(x=>x.trim()).includes(ty)))&&matchesYear&&matchesMonth});let sort=$('sortBy').value;arr.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title,'zh'):sort==='author'?(a.author||'').localeCompare(b.author||'','zh'):sort==='words'?Number(b.words)-Number(a.words):sort==='start'?(b.startDate||'').localeCompare(a.startDate||''):(b.finishDate||'').localeCompare(a.finishDate||''));return arr}
 function coverMarkup(b,detail=false){if(b.coverRef)return `<img data-cover-ref="${esc(b.coverRef)}" alt="${esc(b.title)} 封面" src="${coverCache.get(b.coverRef)||''}">`;if(b.cover)return `<img src="${esc(b.cover)}" alt="封面">`;return `<div class="cover-title">${esc(b.title)}<span class="cover-author">${esc(b.author||'')}</span></div>`}
-function card(b){return `<article class="book"><div class="cover" style="background:${palette[b.coverColor]||palette.green}">${coverMarkup(b)}</div><div class="book-body"><div class="book-title" title="${esc(b.title)}">${esc(b.title)}</div><div class="book-author">${esc(b.author||'作者未填写')}</div>${(Array.isArray(b.protagonists)?b.protagonists:[]).length?`<div class="book-protagonists">主角：${esc(b.protagonists.join('、'))}</div>`:''}${b.quote&&b.quote.trim()?`<div class="book-quote" title="${esc(b.quote)}">${esc(b.quote.trim())}</div>`:''}<div class="chips"><span class="chip ${b.status==='已完结'?'done':''}">${esc(b.status)}</span><span class="chip">${esc((b.type||'').trim()?b.type.split(/[，,、/]/)[0]:'未分类')}</span>${b.ratingGroup?`<span class="chip">${esc(b.ratingGroup)}</span>`:''}</div><div class="book-meta"><span>${fmt(b.words)} 字</span><span>${b.finishDate?dateText(b.finishDate):b.status==='阅读中'?'正在阅读':'未完结'}</span></div><div class="book-actions"><button class="tiny" onclick="showDetail('${b.id}')">查看详情</button><button class="tiny" onclick="editBook('${b.id}')">编辑</button></div></div></article>`}
+const TIER_CLASS={'top0':'t0','顶级':'t1','还行吧':'t2','NPC':'t3','拉':'t4'};
+function card(b){return `<article class="book"><div class="cover" style="background:${palette[b.coverColor]||palette.green}">${coverMarkup(b)}</div><div class="book-body"><div class="book-title" title="${esc(b.title)}">${esc(b.title)}</div><div class="book-author">${esc(b.author||'作者未填写')}</div>${(Array.isArray(b.protagonists)?b.protagonists:[]).length?`<div class="book-protagonists">主角：${esc(b.protagonists.join('、'))}</div>`:''}${b.quote&&b.quote.trim()?`<div class="book-quote" title="${esc(b.quote)}">${esc(b.quote.trim())}</div>`:''}<div class="chips"><span class="chip ${b.status==='已完结'?'done':''}">${esc(b.status)}</span><span class="chip">${esc((b.type||'').trim()?b.type.split(/[，,、/]/)[0]:'未分类')}</span>${b.ratingGroup?`<span class="chip tier tier-${TIER_CLASS[b.ratingGroup]||'normal'}">${esc(b.ratingGroup)}</span>`:''}</div><div class="book-meta"><span>${fmt(b.words)} 字</span><span>${b.finishDate?dateText(b.finishDate):b.status==='阅读中'?'正在阅读':'未完结'}</span></div><div class="book-actions"><button class="tiny" onclick="showDetail('${b.id}')">查看详情</button><button class="tiny" onclick="editBook('${b.id}')">编辑</button></div></div></article>`}
 function renderMonths(){let counts={};doneBooks().forEach(b=>{if(yearOf(b)===$('yearFilter').value||$('yearFilter').value==='all'){let m=(b.finishDate||'').slice(5,7);if(m)counts[m]=(counts[m]||0)+1}});$('monthList').innerHTML=`<button class="month ${activeMonth==='all'?'active':''}" data-month="all">全部月份 <small>${Object.values(counts).reduce((a,b)=>a+b,0)}</small></button>`+Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')).map(m=>`<button class="month ${activeMonth===m?'active':''}" data-month="${m}">${Number(m)} 月 <small>${counts[m]||0}</small></button>`).join('');$('monthList').querySelectorAll('[data-month]').forEach(btn=>btn.onclick=()=>{activeMonth=btn.dataset.month;renderShelf()})}
 function renderAuthorList(){
  const counts={};books.forEach(b=>{const a=authorOf(b);counts[a]=(counts[a]||0)+1});
@@ -631,7 +772,7 @@ function renderCalendar(){
    entries+=events.length;
    const heat=events.length===0?'':events.length===1?'heat-1':events.length===2?'heat-2':events.length===3?'heat-3':'heat-4';
    const bookColors=['#dcebf0|#456d7a','#e8e4f4|#66568a','#f4e3d8|#956344','#dfead8|#526b48','#f2e6b9|#78652e','#f3dfe8|#8a526b','#dce8e3|#466e60','#e8e2d9|#79634e'];
-   cells+=`<div class="cal-day ${heat} ${other?'other':''} ${isToday?'today':''} ${iso===selectedCalendarDate?'selected':''}" title="${events.length?events.length+' 本在读':''}" onclick="selectCalendarDay('${iso}')"><div class="cal-num">${day}</div>${events.slice(0,3).map(e=>{let [bg,fg]=(e.b.calendarColor||bookColors[0]).split('|');let label=e.b.shortName?.trim()||e.b.title;return `<button class="cal-event" style="--book-event-bg:${bg};--book-event-ink:${fg}" title="${esc(e.b.title)} · ${e.label}" onclick="event.stopPropagation();showDetail('${e.b.id}')">${esc(label)}</button>`}).join('')}${events.length>3?`<div class="cal-num">+${events.length-3} 本</div>`:''}</div>`;
+   cells+=`<div class="cal-day ${heat} ${other?'other':''} ${isToday?'today':''} ${iso===selectedCalendarDate?'selected':''}" title="${events.length?esc(events.map(e=>e.b.title).join('、')):''}" onclick="selectCalendarDay('${iso}')"><div class="cal-num">${day}</div>${events.length?`<div class="cal-bars">${events.slice(0,3).map(e=>{let [bg,fg]=(e.b.calendarColor||bookColors[0]).split('|');return `<i style="--book-event-bg:${fg||bg}" title="${esc(e.b.title)} · ${e.label}"></i>`}).join('')}</div>${events.length>3?`<div class="cal-more">+${events.length-3} 本</div>`:''}`:''}</div>`;
  }
  $('calendarGrid').innerHTML=cells;$('calendarEventCount').textContent=entries?`${entries} 条阅读记录`:'展示每本书从开始阅读到完结的整个期间；同一本书保持同一种颜色';
  const chosen=books.filter(b=>b.startDate&&b.startDate<=selectedCalendarDate&&(b.finishDate?selectedCalendarDate<=b.finishDate:(b.status==='阅读中'||b.status==='想读'?selectedCalendarDate<=today.toISOString().slice(0,10):false))).map(b=>({b,k:b.finishDate&&selectedCalendarDate===b.finishDate?'完结日':selectedCalendarDate===b.startDate?'开始阅读':'阅读中'}));
@@ -690,6 +831,11 @@ $('removeCover').onclick=()=>{if(uploadedCoverRef)CoverDB.del(uploadedCoverRef);
 $('detailEdit').onclick=()=>{let b=books.find(x=>x.id===detailId);$('detailModal').classList.remove('open');if(b)openBookModal(b)};
 $('detailDelete').onclick=()=>removeBook(detailId);
 $('addBtn').onclick=()=>openBookModal(null);
+$('topAddBtn').onclick=()=>openBookModal(null);
+$('moreBtn').onclick=e=>{e.stopPropagation();const m=$('moreMenu'),open=m.classList.toggle('open');$('moreBtn').setAttribute('aria-expanded',String(open))};
+$('moreMenu').onclick=e=>{if(e.target.closest('button')){$('moreMenu').classList.remove('open');$('moreBtn').setAttribute('aria-expanded','false')}};
+document.addEventListener('click',e=>{if(!e.target.closest('.ds-more-wrap')){$('moreMenu').classList.remove('open');$('moreBtn').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('moreMenu').classList.remove('open');$('moreBtn').setAttribute('aria-expanded','false')}});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('open'));
 document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
@@ -699,7 +845,9 @@ document.querySelectorAll('#viewSwitch button').forEach(b=>b.onclick=()=>{shelfV
 ['search','statusFilter','typeFilter','sortBy','yearFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',()=>{if(id==='yearFilter')activeMonth='all';renderShelf()}));
 $('notes').addEventListener('input',updateNotesCount);
 $('archiveMode').onchange=renderArchive;$('archiveYear').onchange=renderArchive;$('statsYear').onchange=renderStats;$('exportReportBtn').onclick=exportAnnualReport;$('downloadMemoryCardBtn').onclick=downloadReadingMemoryCard;
-$('exportBtn').onclick=async()=>{const out=[];for(const b of books){const copy={...b};if(copy.coverRef){const data=await resolveCover({coverRef:copy.coverRef});if(data){copy.cover=data;delete copy.coverRef}}out.push(copy)}let backup={app:'Read Isle',version:3,exportedAt:new Date().toISOString(),books:out,appearance};let blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});let a=document.createElement('a');let url=URL.createObjectURL(blob);a.href=url;a.download='read-isle-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('exportBtn').onclick=async()=>{const out=[];for(const b of books){const copy={...b};if(copy.coverRef){const data=await resolveCover({coverRef:copy.coverRef});if(data){copy.cover=data;delete copy.coverRef}}out.push(copy)}let backup={app:'Read Isle',version:3,exportedAt:new Date().toISOString(),books:out,appearance};let blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});let a=document.createElement('a');let url=URL.createObjectURL(blob);a.href=url;a.download='read-isle-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);resetBackupCount()};
+$('backupTipExport').onclick=()=>$('exportBtn').click();
+$('backupTipLater').onclick=()=>{try{const n=backupCount();localStorage.setItem('read-isle-backup-snooze',String(n+BACKUP_THRESHOLD))}catch(e){} $('backupTip').classList.add('hide')};
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{let f=e.target.files?.[0];if(!f)return;try{let data=JSON.parse(await f.text()),arr=Array.isArray(data)?data:data.books;if(!Array.isArray(arr))throw Error('format');if(!confirm(`将导入 ${arr.length} 本书。选择“确定”会用备份内容替换当前书架${data.appearance?'，并恢复备份中的外观设置':''}。建议先导出当前备份。`))return;books=arr.map((b,i)=>({...b,id:b.id||('imp'+Date.now()+i),title:String(b.title||'未命名书籍'),words:Number(b.words)||0,status:b.status||'已完结',coverColor:b.coverColor||'green'}));
 // Migrate any legacy inline base64 covers into IndexedDB so localStorage stays small.
@@ -833,7 +981,7 @@ function applyAppearance(){
   if(appearance.wallpaper&&!dark){document.documentElement.style.setProperty('--wallpaper-image',`url("${appearance.wallpaper}")`);document.documentElement.style.setProperty('--wallpaper-wash','0.24')}
   else{document.documentElement.style.setProperty('--wallpaper-image','none');document.documentElement.style.setProperty('--wallpaper-wash','0')}
  }
- const mb=$('modeBtn');if(mb){const next=dark?'light':'dark';mb.textContent=dark?'☀ 日间':'◐ 夜间';mb.title=dark?'切换到浅色模式':'切换到深色模式';mb.dataset.next=next}
+ const mb=$('modeBtn');if(mb){const next=dark?'light':'dark';mb.textContent=dark?'☀':'◐';mb.title=dark?'切换到浅色模式':'切换到深色模式';mb.dataset.next=next}
 }
 function hexMix(hex1,hex2,weight){const a=hex1.replace('#',''),b=hex2.replace('#','');if(a.length!==6||b.length!==6)return hex1;let out='#';for(let i=0;i<3;i++){const x=parseInt(a.slice(i*2,i*2+2),16),y=parseInt(b.slice(i*2,i*2+2),16);out+=Math.round(x*(1-weight)+y*weight).toString(16).padStart(2,'0')}return out}
 function loadAppearance(){try{appearance={...appearance,...JSON.parse(localStorage.getItem('read-isle-appearance-v1')||'{}')}}catch(e){}applyAppearance()}
@@ -889,9 +1037,16 @@ let supabaseClient=null,cloudUser=null,cloudSaveTimer=null,cloudReady=false,clou
 const cloudInitKey=()=>cloudUser?'read-isle-cloud-initialized-v1:'+cloudUser.id:null;
 function cloudConfigured(){return !!(window.READ_ISLE_SUPABASE_URL&&window.READ_ISLE_SUPABASE_ANON_KEY&&!String(window.READ_ISLE_SUPABASE_URL).includes('YOUR_PROJECT')&&!String(window.READ_ISLE_SUPABASE_ANON_KEY).includes('YOUR_ANON'))}
 function setCloudStatus(title,hint){$('cloudStatus').textContent=title;$('cloudHint').textContent=hint}
+/* v42 顶部同步状态徽标 */
+function setSyncBadge(state,text){const el=$('syncBadge');if(!el)return;el.className='sync-badge'+(state?' s-'+state:'');const t=$('syncBadgeText');if(t)t.textContent=text||'仅存本机';el.title=text||'仅存本机'}
+/* v42 备份提醒：按本机改动次数温和提示，导出后清零，忽略后把下次阈值提高 */
+const BACKUP_THRESHOLD=12;
+function backupCount(){try{return Number(localStorage.getItem('read-isle-saves-since-backup')||0)}catch(e){return 0}}
+function bumpBackupCount(){let n=0;try{n=backupCount()+1;localStorage.setItem('read-isle-saves-since-backup',String(n))}catch(e){}const snooze=Number(localStorage.getItem('read-isle-backup-snooze')||0);const tip=$('backupTip');if(tip&&n>=Math.max(BACKUP_THRESHOLD,snooze))tip.classList.remove('hide')}
+function resetBackupCount(){try{localStorage.setItem('read-isle-saves-since-backup','0')}catch(e){}const tip=$('backupTip');if(tip)tip.classList.add('hide')}
 function updateAccountUI(){ $('accountBtn').textContent=cloudUser?('云同步：'+(cloudUser.email||'已登录')):'账号 / 云同步';$('signOutBtn').classList.toggle('hide',!cloudUser);$('signInBtn').classList.toggle('hide',!!cloudUser);$('signUpBtn').classList.toggle('hide',!!cloudUser);$('syncNowBtn').disabled=!cloudUser; }
 function markCloudInitialized(){try{const k=cloudInitKey();if(k)localStorage.setItem(k,'1')}catch(e){}cloudReady=true;loadRankingFromSql()}
-async function initCloud(){if(!cloudConfigured()){setCloudStatus('未读取到 Supabase 配置','请确认 GitHub 仓库根目录存在 supabase-config.js，且其中的项目 URL 与 anon/publishable key 是原来可用的配置。不要把密钥发给别人。当前本机数据不受影响。');updateAccountUI();return}if(!window.supabase?.createClient){setCloudStatus('Supabase 客户端加载失败','可能是朋友当前网络无法访问 SDK CDN。请切换 Wi-Fi/手机流量，稍后刷新；本机书架仍可使用。');updateAccountUI();return}try{supabaseClient=window.supabase.createClient(window.READ_ISLE_SUPABASE_URL,window.READ_ISLE_SUPABASE_ANON_KEY);const {data:{session}}=await supabaseClient.auth.getSession();cloudUser=session?.user||null;updateAccountUI();if(cloudUser){if(localStorage.getItem(cloudInitKey())==='1'){cloudReady=true;setCloudStatus('云端账号已连接','此设备已完成首次同步设置。保存书籍后会自动同步；点击“立即同步”可手动选择同步方向。')}else{setCloudStatus('已登录，等待首次同步','请先选择保留本机数据或下载云端数据。');setTimeout(()=>initialCloudChoice(),0)}}else setCloudStatus('尚未登录','本机数据仍可正常使用。登录后可同步到云端。');supabaseClient.auth.onAuthStateChange((event,session)=>{cloudUser=session?.user||null;updateAccountUI();if(!cloudUser){cloudReady=false;setCloudStatus('尚未登录','本机数据仍可正常使用。登录后可同步到云端。');return}if(event==='SIGNED_IN'&&localStorage.getItem(cloudInitKey())!=='1'){cloudReady=false;setCloudStatus('已登录，正在检查云端','首次登录需要选择同步方向。');setTimeout(()=>initialCloudChoice(),0)}else if(localStorage.getItem(cloudInitKey())==='1'){cloudReady=true;setCloudStatus('云端账号已连接','此设备已完成首次同步设置。保存书籍后会自动同步。')}})}catch(e){setCloudStatus('云端连接失败',e.message||'请检查 Supabase 配置和网络。')}}
+async function initCloud(){if(!cloudConfigured()){setCloudStatus('未读取到 Supabase 配置','请确认 GitHub 仓库根目录存在 supabase-config.js，且其中的项目 URL 与 anon/publishable key 是原来可用的配置。不要把密钥发给别人。当前本机数据不受影响。');updateAccountUI();setSyncBadge('','仅存本机');return}if(!window.supabase?.createClient){setCloudStatus('Supabase 客户端加载失败','可能是朋友当前网络无法访问 SDK CDN。请切换 Wi-Fi/手机流量，稍后刷新；本机书架仍可使用。');updateAccountUI();return}try{supabaseClient=window.supabase.createClient(window.READ_ISLE_SUPABASE_URL,window.READ_ISLE_SUPABASE_ANON_KEY);const {data:{session}}=await supabaseClient.auth.getSession();cloudUser=session?.user||null;updateAccountUI();if(cloudUser){if(localStorage.getItem(cloudInitKey())==='1'){cloudReady=true;setCloudStatus('云端账号已连接','此设备已完成首次同步设置。保存书籍后会自动同步；点击“立即同步”可手动选择同步方向。');setSyncBadge('synced','已同步')}else{setCloudStatus('已登录，等待首次同步','请先选择保留本机数据或下载云端数据。');setTimeout(()=>initialCloudChoice(),0)}}else setCloudStatus('尚未登录','本机数据仍可正常使用。登录后可同步到云端。');setSyncBadge('','仅存本机');supabaseClient.auth.onAuthStateChange((event,session)=>{cloudUser=session?.user||null;updateAccountUI();if(!cloudUser){cloudReady=false;setCloudStatus('尚未登录','本机数据仍可正常使用。登录后可同步到云端。');setSyncBadge('','仅存本机');return}if(event==='SIGNED_IN'&&localStorage.getItem(cloudInitKey())!=='1'){cloudReady=false;setCloudStatus('已登录，正在检查云端','首次登录需要选择同步方向。');setTimeout(()=>initialCloudChoice(),0)}else if(localStorage.getItem(cloudInitKey())==='1'){cloudReady=true;setCloudStatus('云端账号已连接','此设备已完成首次同步设置。保存书籍后会自动同步。')}})}catch(e){setCloudStatus('云端连接失败',e.message||'请检查 Supabase 配置和网络。')}}
 async function getCloudRow(){const {data,error}=await supabaseClient.from('reading_data').select('books,appearance,updated_at').eq('user_id',cloudUser.id).maybeSingle();if(error)throw error;return data}
 async function prepareBooksForCloud(sourceBooks){
  const result=[];
@@ -918,10 +1073,10 @@ async function writeCloud(){
  const cloudBooks=await prepareBooksForCloud(books);
  const payload={user_id:cloudUser.id,books:cloudBooks,appearance,updated_at:new Date().toISOString()};
  const {error}=await supabaseClient.from('reading_data').upsert(payload,{onConflict:'user_id'});if(error)throw error;
- setCloudStatus('已同步到云端','最近同步：'+new Date().toLocaleString()+'。书籍资料已上传；封面图片使用云端存储。');
+ setCloudStatus('已同步到云端','最近同步：'+new Date().toLocaleString()+'。书籍资料已上传；封面图片使用云端存储。');setSyncBadge('synced','已同步');
  if(sqlRankingState==='pending')loadRankingFromSql();
 }
-function queueCloudSave(){if(!cloudUser||!supabaseClient||!cloudReady)return;clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(()=>writeCloud().catch(e=>setCloudStatus('自动同步失败',e.message+'。本机数据仍保留，请检查网络和云端存储设置后点击“立即同步”重试。')),1200)}
+function queueCloudSave(){if(!cloudUser||!supabaseClient||!cloudReady)return;clearTimeout(cloudSaveTimer);setSyncBadge('saving','正在同步…');cloudSaveTimer=setTimeout(()=>writeCloud().catch(e=>{setCloudStatus('自动同步失败',e.message+'。本机数据仍保留，请检查网络和云端存储设置后点击“立即同步”重试。');setSyncBadge('error','同步失败')}),1200)}
 function applyCloudRow(row){books=Array.isArray(row.books)?row.books:[];books.forEach(b=>{b.ratingGroup=normalizeTier(b.ratingGroup||'')});if(row.appearance&&typeof row.appearance==='object'){appearance={...appearance,...row.appearance};localStorage.setItem('read-isle-appearance-v1',JSON.stringify(appearance));applyAppearance()}localStorage.setItem(KEY,JSON.stringify(books));assignCalendarColors();render()}
 // Merge local and cloud books by id, keeping the copy with the newer updatedAt for each id.
 // Returns the merged array plus counts so the UI can report what happened.
@@ -942,7 +1097,7 @@ async function initialCloudChoice(){if(!supabaseClient||!cloudUser||cloudChoiceB
    render();await writeCloud();setCloudStatus('已智能合并','共 '+books.length+' 本，已同步到本机与云端。')
   }else if(confirm('确定用本机 '+books.length+' 本书覆盖云端吗？点「取消」则下载云端覆盖本机。')){await writeCloud();setCloudStatus('已上传本机数据','云端已被本机书架覆盖。')}
   else{applyCloudRow(row);setCloudStatus('已从云端恢复','云端书架和外观已加载到本机。')}
-  markCloudInitialized()}catch(e){setCloudStatus('读取云端失败',e.message||'请检查表结构和 RLS 策略。');cloudReady=false}finally{cloudChoiceBusy=false}}
+  markCloudInitialized()}catch(e){setCloudStatus('读取云端失败',e.message||'请检查表结构和 RLS 策略。');cloudReady=false;setSyncBadge('error','同步失败')}finally{cloudChoiceBusy=false}}
 async function syncNowSafely(){
  if(!cloudUser||!supabaseClient){alert('请先登录。');return}
  if(cloudChoiceBusy)return;cloudChoiceBusy=true;
@@ -967,7 +1122,7 @@ async function syncNowSafely(){
    if(confirm('最后确认：下载云端 '+cloudBooks.length+' 本书覆盖本机？本机未备份的更改会丢失。')){applyCloudRow(row);markCloudInitialized();setCloudStatus('已从云端恢复','已下载云端书架和外观设置。')}
    else setCloudStatus('未执行同步','本机和云端数据均未改变。')
   }
- }catch(e){setCloudStatus('同步失败',e.message||'请检查网络、数据库表和权限策略。');alert('同步失败：'+(e.message||'请检查网络、数据库表和权限策略。'))}
+ }catch(e){setCloudStatus('同步失败',e.message||'请检查网络、数据库表和权限策略。');setSyncBadge('error','同步失败');alert('同步失败：'+(e.message||'请检查网络、数据库表和权限策略。'))}
  finally{cloudChoiceBusy=false}
 }
 $('accountBtn').onclick=()=>{$('accountModal').classList.add('open');if(!cloudConfigured())setCloudStatus('尚未配置 Supabase','请先按 README 设置项目 URL、anon key 和数据库表。')};
