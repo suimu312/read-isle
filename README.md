@@ -2,6 +2,17 @@
 
 个人阅读记录 PWA：书架、TXT / 文字批量导入、主角管理、阅读日历、年度报告、评价排行与 Supabase 云同步，可安装到手机离线使用。
 
+## v48 更新说明（数据库规范化 + 端到端测试）
+
+在 v47 的 TypeScript 模块化基础上，补齐云数据库规范化与真实浏览器端到端验证：
+
+1. **规范化数据库**（`supabase-schema-normalized.sql`）：新增 `reading_books`（一行一本书、`text` 复合主键 `(user_id, id)`、字段级 CHECK、索引、RLS 四条策略、`rev` 逻辑修订号与 `deleted_at` 墓碑）与 `reading_appearance`（外观拆表，消除写放大），以及基于规范化表的 `reading_ranking_v2` 视图（`security_invoker = true`）和幂等迁移函数 `migrate_reading_data_to_normalized()`。原 `reading_data` JSONB 表保留为兼容快照，不推翻线上数据。
+2. **前端双写双检**（`src/db-normalized.ts`、`src/sync.ts`）：写入时同时更新 JSONB 快照与规范化表；读取时双表按 `rev` / 墓碑收敛；规范化表未创建时自动降级，排行榜优先 `reading_ranking_v2`、降级 `reading_ranking`。运行 SQL 前后线上功能均不中断。
+3. **Playwright 端到端测试**（`tests/e2e/`，9 条全绿）：本地流程（新增→刷新持久化、编辑与软删除、日历标记读完、批量导入、JSON 备份恢复、390×844 无横向溢出）+ 云同步（双写规范化表、v2 排行榜、跨设备删除不复活、规范化表未部署降级）。本地复用系统 Chrome，不下载浏览器；`npm run test:all` 一键跑单测 + 构建 + E2E。
+4. **E2E 抓到并修复 4 个真实缺陷**：表单多余 `</div>` 导致保存按钮落在 `<form>` 外（新增/编辑无法提交）；视图层未过滤软删除墓碑；日历「今天」使用 UTC 日期导致东八区凌晨偏移一天；云端只剩删除墓碑时手动同步误判「云端无数据」导致已删书籍复活。单元测试增至 29 项。
+
+云端启用步骤与面试讲述见 `docs/08-数据库规范化与端到端测试说明.md`；Service Worker 缓存升级到 v47（静态资源为 cache-first，必须升版本才能推送新产物）。
+
 ## v47 更新说明（TypeScript + 模块化 + 自动化测试改造）
 
 把原先集中在 `index.html` 的约 670 行平铺 JS 拆成 28 个 TypeScript 模块，`index.html` 瘦身为 169 行静态壳（无内联业务逻辑），产物输出到 `app/main.js` 与 `app/main.css`，GitHub Pages 部署链路不变。
@@ -101,7 +112,7 @@
 
 **评级改名**
 1. 个人评价等级由「夯、顶级、人上人、NPC、拉」改为「top0、顶级、还行吧、NPC、拉」。已保存的书和旧笔记里的「夯」「人上人」会自动对应到新名称，不需要手动修改。
-2. 新增 SQL 排行榜视图（`supabase-ranking.sql`）：在 Supabase 的 SQL Editor 中运行一次后，登录状态下排行榜的名次改由数据库视图计算（按评价等级分区排名），排行榜页会显示「已连接数据库视图」。没有运行该脚本时自动使用本机排序，功能不受影响。
+2. 新增 SQL 排行榜视图（`supabase-ranking.sql`；v48 起优先使用 `supabase-schema-normalized.sql` 中的 `reading_ranking_v2`，未部署时降级旧视图）：在 Supabase 的 SQL Editor 中运行一次后，登录状态下排行榜的名次改由数据库视图计算（按评价等级分区排名），排行榜页会显示「已连接数据库视图」。没有运行任何 SQL 时自动使用本机排序，功能不受影响。
 
 **AI 智能识别（可选）**
 3. 批量导入窗口新增「AI 智能识别」按钮：把朋友圈或笔记文字粘贴进去，由 AI 识别出书名、作者、主角、题材、字数、评价等级和日期，结果先进入预览表，核对并勾选后才会导入。

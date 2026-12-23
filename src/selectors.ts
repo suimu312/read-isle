@@ -1,6 +1,9 @@
 import type { Book, SqlRankingState } from './types';
 import { authorOf, isIsoDate, splitTags } from './utils';
 
+/** 所有派生视图只基于可见书籍：软删除墓碑仅留作同步，不进入 UI 与统计。 */
+const live = (list: Book[]): Book[] => list.filter((b) => !b.deletedAt);
+
 export const duration = (b: Book): number | null => {
   if (!b.startDate || !b.finishDate) return null;
   const a = new Date(b.startDate + 'T00:00:00').getTime();
@@ -9,25 +12,26 @@ export const duration = (b: Book): number | null => {
   return Math.floor((z - a) / 86400000) + 1;
 };
 
-export const doneBooks = (list: Book[]): Book[] => list.filter((b) => b.status === '已完结');
+export const doneBooks = (list: Book[]): Book[] => live(list).filter((b) => b.status === '已完结');
 export const yearOf = (b: Book): string => (b.finishDate || '').slice(0, 4);
 
 export function years(list: Book[]): string[] {
-  return [...new Set([String(new Date().getFullYear()), ...list.map(yearOf).filter(Boolean)])]
+  return [...new Set([String(new Date().getFullYear()), ...live(list).map(yearOf).filter(Boolean)])]
     .sort()
     .reverse();
 }
 
 export function types(list: Book[]): string[] {
-  const vals = list.flatMap((b) => splitTags(b.type));
-  if (list.some((b) => !(b.type || '').trim())) vals.push('未分类');
+  const visible = live(list);
+  const vals = visible.flatMap((b) => splitTags(b.type));
+  if (visible.some((b) => !(b.type || '').trim())) vals.push('未分类');
   return [...new Set(vals)].sort((a, b) => a.localeCompare(b, 'zh'));
 }
 
 /** 合并重叠的阅读日期区间：同一天读完多本书只计一个自然日。 */
 export function totalReadingDays(list: Book[]): number {
   const intervals: [string, string][] = [];
-  for (const b of list) {
+  for (const b of live(list)) {
     const s = b.startDate;
     const f = b.finishDate;
     if (isIsoDate(s) && isIsoDate(f) && f >= s) intervals.push([s, f]);
@@ -72,7 +76,7 @@ export interface ShelfFilters {
 
 export function filteredBooks(list: Book[], f: ShelfFilters): Book[] {
   const q = f.q.trim().toLowerCase();
-  const arr = list.filter((b) => {
+  const arr = live(list).filter((b) => {
     if (f.tab === 'waiting' && b.status !== '想读') return false;
     if (f.tab === 'shelf' && b.status === '想读') return false;
     if (f.author && authorOf(b) !== f.author) return false;
@@ -138,7 +142,7 @@ export function statsFor(list: Book[], yr: string): StatsSummary {
 }
 
 export function quoteEntries(list: Book[], authorFilter = 'all'): Book[] {
-  return list
+  return live(list)
     .filter((b) => b.quote && b.quote.trim() && (authorFilter === 'all' || b.author === authorFilter))
     .sort((a, b) => (b.finishDate || '').localeCompare(a.finishDate || ''));
 }
@@ -149,7 +153,7 @@ export function rankBooksFor(
   sqlRanking: Map<string, number> | null,
   sqlRankingState: SqlRankingState
 ): Book[] {
-  const local = list.filter((b) => b.ratingGroup === tier);
+  const local = live(list).filter((b) => b.ratingGroup === tier);
   const key = (b: Book) => (Number.isFinite(Number(b.rankOrder)) && b.rankOrder !== undefined ? Number(b.rankOrder) : 1e9);
   if (sqlRanking && sqlRankingState === 'ready' && local.some((b) => sqlRanking.has(String(b.id)))) {
     return local.sort(

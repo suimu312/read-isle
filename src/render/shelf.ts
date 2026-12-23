@@ -1,5 +1,5 @@
 import { palette } from '../constants';
-import { touchBook } from '../merge';
+import { touchBook, visibleBooks } from '../merge';
 import { doneBooks, filteredBooks, yearOf } from '../selectors';
 import { commit, getState } from '../store';
 import { view } from '../view';
@@ -31,7 +31,7 @@ function renderMonths(): void {
 
 function renderAuthorList(): void {
   const counts: Record<string, number> = {};
-  getState().books.forEach((b) => {
+  visibleBooks(getState().books).forEach((b) => {
     const a = authorOf(b);
     counts[a] = (counts[a] || 0) + 1;
   });

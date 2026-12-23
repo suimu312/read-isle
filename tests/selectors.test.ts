@@ -65,4 +65,18 @@ describe('书籍派生逻辑', () => {
     expect(quoteEntries(list).map((x) => x.id)).toEqual(['3', '1']);
     expect(quoteEntries(list, '林间风').map((x) => x.id)).toEqual(['1']);
   });
+
+  it('软删除墓碑不会进入书架、统计与摘录（UI 回归）', () => {
+    const filters = {
+      tab: 'shelf' as const, q: '', status: 'all', type: 'all', year: 'all',
+      month: 'all', author: '', sort: 'start',
+    };
+    const list = [
+      b({ id: '1', title: '活着', status: '已完结', words: 1000, quote: '摘录', finishDate: '2026-04-05' }),
+      b({ id: '2', title: '已删', status: '已完结', words: 9000, quote: '不该出现', finishDate: '2026-04-05', deletedAt: '2026-06-01T00:00:00.000Z' }),
+    ];
+    expect(filteredBooks(list, filters).map((x) => x.id)).toEqual(['1']);
+    expect(statsFor(list, 'all').words).toBe(1000);
+    expect(quoteEntries(list).map((x) => x.id)).toEqual(['1']);
+  });
 });

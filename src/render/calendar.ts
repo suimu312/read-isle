@@ -2,7 +2,7 @@ import { bookColors } from '../constants';
 import { touchBook } from '../merge';
 import { commit, getState } from '../store';
 import { view } from '../view';
-import { $, dateText, esc } from '../utils';
+import { $, dateText, esc, todayIso } from '../utils';
 import { openBookModal } from './detail';
 
 export function selectCalendarDay(iso: string): void {
@@ -60,7 +60,7 @@ export function renderCalendar(): void {
   const y = view.calendarDate.getFullYear();
   const m = view.calendarDate.getMonth();
   const today = new Date();
-  const todayIso = today.toISOString().slice(0, 10);
+  const todayStr = todayIso(today);
   const first = new Date(y, m, 1);
   const offset = (first.getDay() + 6) % 7;
   const days = new Date(y, m + 1, 0).getDate();
@@ -92,7 +92,7 @@ export function renderCalendar(): void {
     }
     const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
     const isToday = dt.toDateString() === today.toDateString();
-    const books = eventsOn(iso, todayIso);
+    const books = eventsOn(iso, todayStr);
     entries += books.length;
     const heat = books.length === 0 ? '' : books.length === 1 ? 'heat-1' : books.length === 2 ? 'heat-2' : books.length === 3 ? 'heat-3' : 'heat-4';
     const bars = books.slice(0, 3).map((b) => {
@@ -107,7 +107,7 @@ export function renderCalendar(): void {
     ? `${entries} 条阅读记录`
     : '展示每本书从开始阅读到完结的整个期间；同一本书保持同一种颜色';
 
-  const chosen = eventsOn(view.selectedCalendarDate, todayIso).map((b) => ({
+  const chosen = eventsOn(view.selectedCalendarDate, todayStr).map((b) => ({
     b,
     k: b.finishDate && view.selectedCalendarDate === b.finishDate ? '完结日' : view.selectedCalendarDate === b.startDate ? '开始阅读' : '阅读中',
   }));

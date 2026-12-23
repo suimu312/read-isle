@@ -14,7 +14,9 @@ export const esc = (s: unknown): string =>
 export const dateText = (d?: string): string => (d ? d.replaceAll('-', '.') : '未记录');
 export const authorOf = (b: Book): string => (b.author || '').trim() || '作者未填写';
 export const isIsoDate = (d?: unknown): d is string => /^\d{4}-\d{2}-\d{2}$/.test(String(d || ''));
-export const todayIso = (): string => new Date().toISOString().slice(0, 10);
+/** 本地自然日的 YYYY-MM-DD；不能用 toISOString()（UTC 会在东八区凌晨偏移一天）。 */
+export const todayIso = (d = new Date()): string =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 export const normalizeTier = (t: string): string => TIER_ALIAS[t] || t;
 

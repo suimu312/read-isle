@@ -1,5 +1,12 @@
 import { resolveCover } from './cover-db';
-import { mergeBooks, visibleBooks } from './merge';
+import {
+  RANKING_V2_VIEW,
+  isMissingRelationError,
+  loadNormalizedAppearance,
+  loadNormalizedBooks,
+  writeNormalizedSnapshot,
+} from './db-normalized';
+import { mergeBookRecords, mergeBooks, visibleBooks } from './merge';
 import { commit, getState, updateMeta } from './store';
 import type { Book, CloudRow, MergeStats, SupabaseLike } from './types';
 import { $ } from './utils';
@@ -8,6 +15,8 @@ import { setCloudStatus, setSyncBadge, updateAccountUI } from './render/common';
 
 let client: SupabaseLike | null = null;
 let cloudSaveTimer: ReturnType<typeof setTimeout> | null = null;
+/** 规范化表未部署时本会话只走 JSONB 快照，避免每次保存都触发一次缺失表报错。 */
+let normalizedUnavailable = false;
 export const getClient = (): SupabaseLike | null => client;
 export const getCloudUser = () => getState().cloudUser;
 
@@ -115,12 +124,43 @@ export async function initCloud(): Promise<void> {
   }
 }
 
+/**
+ * 读时双检：先读兼容快照 reading_data，再尝试读规范化表 reading_books/reading_appearance。
+ * 两表都可用时按 rev + 墓碑规则收敛（修复双写期单表写入失败），未建表时自动降级。
+ */
 export async function getCloudRow(): Promise<CloudRow | null> {
   const user = getState().cloudUser;
   if (!client || !user) throw new Error('请先登录云端账号。');
-  const { data, error } = await client.from('reading_data').select('books,appearance,updated_at').eq('user_id', user.id).maybeSingle();
+  const { data, error } = await client
+    .from('reading_data')
+    .select('books,appearance,updated_at')
+    .eq('user_id', user.id)
+    .maybeSingle();
   if (error) throw error;
-  return data;
+  const legacy = data as unknown as CloudRow | null;
+  if (normalizedUnavailable) return legacy;
+  try {
+    const [normBooks, normAppearance] = await Promise.all([
+      loadNormalizedBooks(client, user.id),
+      loadNormalizedAppearance(client, user.id),
+    ]);
+    if (normBooks === null && normAppearance === null) {
+      normalizedUnavailable = true;
+      return legacy;
+    }
+    const legacyBooks = Array.isArray(legacy?.books) ? legacy!.books : [];
+    const rows = normBooks ?? [];
+    const books = mergeBookRecords(legacyBooks, rows);
+    const appearance = {
+      ...(legacy?.appearance && typeof legacy.appearance === 'object' ? legacy.appearance : {}),
+      ...(normAppearance || {}),
+    };
+    if (!books.length && !legacy) return null;
+    return { books, appearance, updated_at: legacy?.updated_at };
+  } catch {
+    // 规范化表读取异常时不阻断主同步路径，退回旧快照
+    return legacy;
+  }
 }
 
 async function prepareBooksForCloud(source: Book[]): Promise<Book[]> {
@@ -156,6 +196,15 @@ export async function writeCloud(): Promise<void> {
   const payload = { user_id: user.id, books: cloudBooks, appearance: getState().appearance, updated_at: new Date().toISOString() };
   const { error } = await client.from('reading_data').upsert(payload, { onConflict: 'user_id' });
   if (error) throw error;
+  // 写时双写：兼容快照 + 规范化表；规范化表未部署时静默降级，真实错误照常上抛。
+  if (!normalizedUnavailable) {
+    try {
+      await writeNormalizedSnapshot(client, user.id, cloudBooks, getState().appearance);
+    } catch (e) {
+      if (isMissingRelationError(e)) normalizedUnavailable = true;
+      else throw e;
+    }
+  }
   setCloudStatus('已同步到云端', '最近同步：' + new Date().toLocaleString() + '。书籍资料已上传；封面图片使用云端存储。');
   setSyncBadge('synced', '已同步');
   if (getState().sqlRankingState === 'pending') void loadRankingFromSql();
@@ -195,16 +244,31 @@ export async function loadRankingFromSql(): Promise<void> {
     render();
     return;
   }
+  const toMap = (data: Array<Record<string, unknown>> | null): Map<string, number> => {
+    const m = new Map<string, number>();
+    (Array.isArray(data) ? data : []).forEach((r) => m.set(String(r.book_id), Number(r.rank_no) || 1e9));
+    return m;
+  };
   try {
-    const { data, error } = await client.from('reading_ranking').select('book_id,rating_group,rank_no').eq('user_id', user.id);
-    if (error) {
+    // 优先使用基于规范化表的视图，未部署时降级到 JSONB 视图
+    const v2 = await client.from(RANKING_V2_VIEW).select('book_id,rating_group,rank_no').eq('user_id', user.id);
+    if (!v2.error) {
+      updateMeta({ sqlRanking: toMap(v2.data), sqlRankingState: 'ready' });
+      render();
+      return;
+    }
+    if (!isMissingRelationError(v2.error)) {
       updateMeta({ sqlRanking: null, sqlRankingState: 'missing' });
       render();
       return;
     }
-    const m = new Map<string, number>();
-    (Array.isArray(data) ? data : []).forEach((r: Record<string, unknown>) => m.set(String(r.book_id), Number(r.rank_no) || 1e9));
-    updateMeta({ sqlRanking: m, sqlRankingState: 'ready' });
+    const legacy = await client.from('reading_ranking').select('book_id,rating_group,rank_no').eq('user_id', user.id);
+    if (legacy.error) {
+      updateMeta({ sqlRanking: null, sqlRankingState: 'missing' });
+      render();
+      return;
+    }
+    updateMeta({ sqlRanking: toMap(legacy.data), sqlRankingState: 'ready' });
     render();
   } catch {
     updateMeta({ sqlRanking: null, sqlRankingState: 'missing' });
@@ -279,7 +343,9 @@ export async function syncNowSafely(): Promise<void> {
     const cloudBooks = Array.isArray(row?.books) ? row!.books : [];
     const localVisible = visibleBooks(getState().books);
     const cloudVisible = visibleBooks(cloudBooks);
-    if (!row || !cloudVisible.length) {
+    // 注意：cloudBooks 可能只含删除墓碑（全删场景），此时 cloudVisible 为空但不是「云端无数据」，
+    // 必须走下方 mergeBooks 才能把删除传播到本机，否则会把已删书籍复活。
+    if (!row || !cloudBooks.length) {
       if (!localVisible.length) {
         setCloudStatus('两端都为空', '本机与云端都没有书架数据。');
         markCloudInitialized();

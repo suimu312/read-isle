@@ -10,7 +10,7 @@ export function renderQuotes(): void {
   const current = filter.value;
   const authors = [
     ...new Set(
-      getState().books.filter((b) => b.quote && b.quote.trim() && b.author).map((b) => b.author as string)
+      getState().books.filter((b) => !b.deletedAt && b.quote && b.quote.trim() && b.author).map((b) => b.author as string)
     ),
   ].sort((a, b) => a.localeCompare(b, 'zh'));
   filter.innerHTML = '<option value="all">全部书籍</option>' + authors.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join('');

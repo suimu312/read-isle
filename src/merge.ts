@@ -79,6 +79,22 @@ function pickWinner(local: Book, cloud: Book): Winner {
   return { winner: local, conflict: false };
 }
 
+/**
+ * 合并两批书籍记录并保留墓碑（用于规范化表与 JSONB 快照双检）。
+ * 与 mergeBooks 共享同一套 rev + 删除优先 + 对称签名裁决规则，保证两端收敛。
+ */
+export function mergeBookRecords(left: Book[], right: Book[]): Book[] {
+  const byId = new Map<string, Book>();
+  for (const b of right) if (b && b.id != null) byId.set(String(b.id), { ...b });
+  for (const b of left) {
+    if (!b || b.id == null) continue;
+    const key = String(b.id);
+    const cur = byId.get(key);
+    byId.set(key, cur ? { ...pickWinner(b, cur).winner } : { ...b });
+  }
+  return Array.from(byId.values()).map((b) => ({ ...b, ratingGroup: normalizeTier(b.ratingGroup || '') }));
+}
+
 /** 合并本机与云端书籍列表，返回可见列表（已排除墓碑）及统计。 */
 export function mergeBooks(localArr: Book[], cloudArr: Book[]): MergeStats {
   const byId = new Map<string, { book: Book; origin: 'local' | 'cloud' }>();

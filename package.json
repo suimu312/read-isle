@@ -1,6 +1,6 @@
 {
   "name": "read-isle",
-  "version": "0.47.0",
+  "version": "0.48.0",
   "private": true,
   "type": "module",
   "description": "阅屿 Read Isle · Personal Reading Management System",
@@ -9,9 +9,12 @@
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:all": "npm test && npm run build && npm run test:e2e",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "typescript": "^5.7.3",
     "vite": "^6.1.0",

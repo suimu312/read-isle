@@ -1,5 +1,6 @@
 import { coverCache } from '../cover-db';
 import { TIER_CLASS, palette } from '../constants';
+import { visibleBooks } from '../merge';
 import { doneBooks, totalReadingDays, types, years } from '../selectors';
 import { getState } from '../store';
 import type { Book, SyncBadgeState } from '../types';
@@ -33,7 +34,7 @@ export function initFilters(): void {
 }
 
 export function renderHero(): void {
-  const list = getState().books;
+  const list = visibleBooks(getState().books);
   $('heroCount').textContent = String(list.length);
   $('heroWords').textContent = fmt(list.reduce((s, b) => s + Number(b.words || 0), 0));
   $('heroDays').textContent = fmt(totalReadingDays(list));

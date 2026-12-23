@@ -10,9 +10,9 @@ export function updateSqlRankingStatus(): void {
   if (!el) return;
   const map: Record<string, [string, string]> = {
     off: ['', ''],
-    ready: ['已连接数据库视图', '名次由 SQL 视图 reading_ranking 计算（窗口函数 ROW_NUMBER 按评级分区排名），拖动调整后会先在本机生效，同步完成后重新计算。'],
+    ready: ['已连接数据库视图', '名次由 SQL 视图（优先 reading_ranking_v2，未部署时降级 reading_ranking）用窗口函数 ROW_NUMBER 按评级分区计算；拖动调整后先在本机生效，同步完成后重新计算。'],
     pending: ['等待同步', '名次已在本机更新；同步到云端后将由 SQL 视图重新计算。'],
-    missing: ['SQL 视图尚未创建', '在 Supabase 的 SQL Editor 中运行项目里的 supabase-ranking.sql，名次就会改由数据库计算；在此之前使用本机排序。'],
+    missing: ['SQL 视图尚未创建', '在 Supabase 的 SQL Editor 中运行 supabase-schema-normalized.sql（含规范化表与 reading_ranking_v2）或 supabase-ranking.sql，名次就会改由数据库计算；在此之前使用本机排序。'],
   };
   const [title, text] = map[getState().sqlRankingState] || map.off;
   el.style.display = title ? '' : 'none';

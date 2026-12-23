@@ -1,5 +1,7 @@
 node_modules/
 .vite-cache/
+test-results/
+playwright-report/
 .env
 .env.*
 !.env.example

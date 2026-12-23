@@ -139,7 +139,7 @@ export interface SupabaseLike {
         data: Array<Record<string, unknown>> | null;
         error: { message: string } | null;
       }> & {
-        maybeSingle(): Promise<{ data: CloudRow | null; error: { message: string } | null }>;
+        maybeSingle(): Promise<{ data: Record<string, unknown> | null; error: { message: string } | null }>;
       };
     };
     upsert(payload: unknown, opts: { onConflict: string }): Promise<{
