@@ -2,6 +2,18 @@
 
 个人阅读记录 PWA：书架、TXT / 文字批量导入、主角管理、阅读日历、年度报告、评价排行与 Supabase 云同步，可安装到手机离线使用。
 
+## v47 更新说明（TypeScript + 模块化 + 自动化测试改造）
+
+把原先集中在 `index.html` 的约 670 行平铺 JS 拆成 28 个 TypeScript 模块，`index.html` 瘦身为 169 行静态壳（无内联业务逻辑），产物输出到 `app/main.js` 与 `app/main.css`，GitHub Pages 部署链路不变。
+
+1. **工程化**：`package.json` / `tsconfig.json`（strict）/ `vite.config.ts` / Vitest / `.github/workflows/ci.yml`（`npm ci → npm test → npm run build → 校验 app/ 产物一致`）。
+2. **单一状态源**：`src/store.ts` 统一写入与订阅；`src/types.ts` 定义 `Book`、`Appearance`、`CloudRow`、`SupabaseLike` 等完整类型。
+3. **同步合并重写**（`src/merge.ts`）：用**逻辑修订号（Lamport 思想）+ 墓碑删除 + 对称内容签名确定性裁决**替代旧的纯时间戳合并，解决「设备时钟偏差导致旧版本覆盖新版本」与「跨设备删除后书籍复活」两类边界问题；`updatedAt` 仅作展示，不再参与冲突裁决。
+4. **渲染 / 导入 / 外观 / 同步分层**：`src/render/*`（8 个页面渲染模块）、`src/import/*`（纯解析与 UI 解耦）、`src/appearance.ts`、`src/sync.ts`、`src/ui.ts`；HTML 模板中的内联 `onclick` 改为事件委托与显式绑定。
+5. **19 个单元测试**（`tests/`）：覆盖合并策略、冲突收敛、墓碑与时钟偏差、派生统计、批量/TXT 解析、评级迁移。`npm test` 与 `npm run build` 全绿，真机 390×844 视口回归无异常、无横向溢出。
+
+本地开发：`npm ci && npm run dev`；重新生成静态产物：`npm run build`（会把 `app/` 更新，需一并提交）；运行测试：`npm test`。详见 `docs/07-TypeScript模块化改造说明.md`。Service Worker 缓存版本升级到 v46，并把 `app/main.js`、`app/main.css` 加入离线预缓存。
+
 ## v46 更新说明（手机适配修复）
 
 用真机视口（390×844）复核后修复手机端几处适配问题，三个主题（纸质 / 玻璃 / Studio）统一生效：

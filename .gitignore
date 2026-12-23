@@ -1,0 +1,11 @@
+node_modules/
+.vite-cache/
+.env
+.env.*
+!.env.example
+_*.html
+_*.py
+_*.js
+_*.cjs
+_*.json
+*.log

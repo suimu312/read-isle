@@ -1,0 +1,20 @@
+{
+  "name": "read-isle",
+  "version": "0.47.0",
+  "private": true,
+  "type": "module",
+  "description": "阅屿 Read Isle · Personal Reading Management System",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^2.1.9"
+  }
+}
